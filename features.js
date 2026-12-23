@@ -794,7 +794,7 @@
     if (document.getElementById('rb-menu-style')) return;
     var st = document.createElement('style');
     st.id = 'rb-menu-style';
-    st.textContent = '    .rb-mbtn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(0,0,0,.18);border-radius:10px;background:#fff;color:#111;cursor:pointer;padding:0;margin-right:10px;flex:0 0 auto}    .rb-mbtn:hover{background:#f3f3f3}    .rb-mbtn.rb-float{position:fixed;top:14px;left:14px;z-index:900;box-shadow:0 2px 8px rgba(0,0,0,.15)}    @media (min-width:901px){.rb-mbtn{display:inline-flex}}    .rb-dback{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:.2s;z-index:1000}    .rb-drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:85vw;background:#fff;z-index:1001;transform:translateX(-100%);transition:transform .25s;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,.2);padding:16px 14px 30px}    .rb-open .rb-dback{opacity:1;visibility:visible}    .rb-open .rb-drawer{transform:none}    .rb-drawer .rb-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}    .rb-drawer .rb-dh b{font-size:1.2rem}    .rb-drawer .rb-x{border:0;background:#f1f1f1;border-radius:8px;width:36px;height:36px;font-size:20px;cursor:pointer}    .rb-drawer h4{margin:16px 8px 6px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#777}    .rb-drawer a{display:block;padding:11px 12px;border-radius:8px;color:#111;text-decoration:none;font-weight:500}    .rb-drawer a:hover{background:#f1f1f1}  ';
+    st.textContent = '    .rb-mbtn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(0,0,0,.18);border-radius:10px;background:#fff;color:#111;cursor:pointer;padding:0;margin-right:10px;flex:0 0 auto}    .rb-mbtn:hover{background:#f3f3f3}    .rb-mbtn.rb-float{position:fixed;top:14px;left:14px;z-index:900;box-shadow:0 2px 8px rgba(0,0,0,.15)}    @media (min-width:901px){.rb-mbtn{display:inline-flex}}    .rb-dback{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:.2s;z-index:1000}    .rb-drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:85vw;background:#fff;z-index:1001;transform:translateX(-100%);transition:transform .25s;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,.2);padding:16px 14px 30px}    .rb-open .rb-dback{opacity:1;visibility:visible}    .rb-open .rb-drawer{transform:none}    .rb-drawer .rb-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}    .rb-drawer .rb-dh b{font-size:1.2rem}    .rb-drawer .rb-x{border:0;background:#f1f1f1;border-radius:8px;width:36px;height:36px;font-size:20px;cursor:pointer}    .rb-drawer h4{margin:16px 8px 6px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#777}    .rb-drawer a{display:block;padding:11px 12px;border-radius:8px;color:#111;text-decoration:none;font-weight:500}    .rb-drawer a:hover{background:#f1f1f1}.rb-prof{display:flex;align-items:center;gap:12px;padding:12px;margin:4px 0 6px;border-radius:12px;background:#f6f6f6}.rb-av{width:46px;height:46px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex:0 0 auto;overflow:hidden}.rb-av img{width:100%;height:100%;object-fit:cover}.rb-pn{min-width:0}.rb-pn b{display:block;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rb-pn small{color:#666;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rb-so{display:block;width:100%;margin-top:14px;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;font:inherit;font-weight:600;cursor:pointer}  ';
     document.head.appendChild(st);
     // Menu icon (opens a drawer listing all pages) - shown on desktop like the mobile menu icon
     (function () {
@@ -802,12 +802,13 @@
         if (document.getElementById('rb-drawer')) return;
         var main = [['Home','index.html'],['Shop','shop.html'],['Products','products.html'],['Services','services.html'],['About','about.html'],['Contact','contact.html'],['FAQs','faq.html']];
         var legal = [['Terms & Conditions','terms-and-conditions.html'],['Privacy Policy','privacy-policy.html'],['Cancellation & Refund','refund-policy.html'],['Shipping Policy','shipping-policy.html']];
-        var acct = [['Cart','cart.html'],['Wishlist','wishlist.html'],['My orders','orders.html'],['Sign in','login.html']];
+        var acct = [['My account','account.html'],['My orders','orders.html'],['Wishlist','wishlist.html'],['Cart','cart.html']];
         function list(t, a) { return '<h4>' + t + '</h4>' + a.map(function (l) { return '<a href="' + l[1] + '">' + l[0].replace(/&/g, '&amp;') + '</a>'; }).join(''); }
         var wrap = document.createElement('div');
         wrap.id = 'rb-drawer';
         wrap.innerHTML = '<div class="rb-dback"></div><aside class="rb-drawer" aria-label="Site menu"><div class="rb-dh"><b>RexBazaar</b><button class="rb-x" type="button" aria-label="Close menu">&times;</button></div>' +
-          list('Pages', main) + list('Policies', legal) + list('Account', acct) + '</aside>';
+          '<div class="rb-prof" id="rb-prof"><span class="rb-av"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="rb-pn"><b>Welcome</b><small>Sign in to your account</small></span></div>' +
+          list('Pages', main) + list('Policies', legal) + list('Account', acct) + '<div id="rb-auth"><a href="login.html">Sign in</a><a href="register.html">Create account</a></div></aside>';
         document.body.appendChild(wrap);
         function close() { wrap.classList.remove('rb-open'); }
         wrap.querySelector('.rb-dback').addEventListener('click', close);
@@ -817,6 +818,27 @@
         btn.type = 'button'; btn.className = 'rb-mbtn'; btn.setAttribute('aria-label', 'Open menu');
         btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
         btn.addEventListener('click', function () { wrap.classList.add('rb-open'); });
+        try {
+          var sb = window.supabaseClient;
+          if (sb && sb.auth) sb.auth.getSession().then(function (r) {
+            var u = r && r.data && r.data.session && r.data.session.user;
+            if (!u) return;
+            var md = u.user_metadata || {};
+            var name = md.full_name || md.name || (u.email ? u.email.split('@')[0] : 'My account');
+            var pic = md.avatar_url || md.picture || '';
+            var av = pic ? '<img alt="" src="' + String(pic).replace(/"/g, '&quot;') + '">' : String(name).charAt(0).toUpperCase();
+            var p = document.getElementById('rb-prof');
+            var esc = function (s) { return String(s).replace(/[&<>"']/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); };
+            if (p) p.innerHTML = '<span class="rb-av">' + av + '</span><span class="rb-pn"><b>' + esc(name) + '</b><small>' + esc(u.email || u.phone || '') + '</small></span>';
+            var a = document.getElementById('rb-auth');
+            if (a) {
+              a.innerHTML = '<button type="button" class="rb-so">Sign out</button>';
+              a.querySelector('.rb-so').addEventListener('click', function () {
+                sb.auth.signOut().then(function () { location.href = 'index.html'; });
+              });
+            }
+          }).catch(function () {});
+        } catch (e) {}
         var row = document.querySelector('#site-header .nav-row-inner');
         if (row) { row.insertBefore(btn, row.firstChild); } else { btn.className += ' rb-float'; document.body.appendChild(btn); }
       }
