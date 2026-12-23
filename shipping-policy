@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping Policy | RexBazaar</title>
+  <meta name="description" content="RexBazaar shipping and delivery policy.">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    .prose ul.legal-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+    .prose ul.legal-nav li{list-style:none;margin:0;padding:0}
+    .prose ul.legal-nav li::before,.prose ul.legal-nav li::marker{content:none}
+    .legal-nav a{display:inline-block;padding:7px 14px;border:1px solid #d9d9d9;border-radius:999px;font-size:14px;text-decoration:none;color:inherit}
+    .legal-nav a[aria-current="page"]{background:#111;border-color:#111;color:#fff}
+    .biz-card{border:1px solid #e3e3e3;border-radius:12px;padding:16px 18px;margin:18px 0 6px;background:#fafafa}
+    .biz-card h2{margin-top:0!important;font-size:1.05rem}
+    .biz-card dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+    .biz-card dt{font-weight:600}
+    .biz-card dd{margin:0;word-break:break-word}
+    .legal-meta{color:#666;font-size:14px}
+    @media (max-width:560px){.biz-card dl{grid-template-columns:1fr}.biz-card dt{margin-top:6px}}
+  </style>
+</head>
+<body data-page="shipping-policy">
+
+  <!-- Header, mobile menu and WhatsApp button are built by script.js -->
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Shipping Policy</h1>
+        <p>Delivery areas, timelines and charges at RexBazaar.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="prose">
+        <ul class="legal-nav" aria-label="Policies"><li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="refund-policy.html">Cancellation &amp; Refund</a></li><li><a href="shipping-policy.html" aria-current="page">Shipping Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+        <p class="legal-meta"><strong>Last updated:</strong> 23 December 2026</p>
+
+        <h2>1. Where we deliver</h2>
+        <p>
+          We deliver to serviceable PIN codes across India. Enter your PIN code at checkout. If it cannot be
+          served, the checkout will tell you. We do not currently ship outside India.
+        </p>
+
+        <h2>2. Dispatch and delivery time</h2>
+        <ul>
+          <li>Orders are packed and dispatched by RexBazaar (for our own products) or by the seller (for seller products), usually within <strong>1&ndash;3 working days</strong> of confirmation.</li>
+          <li>After dispatch, delivery usually takes about <strong>3&ndash;7 working days</strong>, depending on your location and the courier.</li>
+          <li>These are estimates, not guarantees. Public holidays, weather, strikes and courier delays can add time.</li>
+        </ul>
+
+        <h2>3. Shipping charges</h2>
+        <p>
+          Any shipping charge is shown at checkout before you pay. The total you see at checkout is the total you pay.
+        </p>
+
+        <h2>4. Orders from more than one seller</h2>
+        <p>
+          If your order has products from different sellers, or from RexBazaar and a seller, it may arrive in separate parcels on different days.
+          You are charged only the amounts shown at checkout.
+        </p>
+
+        <h2>5. Tracking your order</h2>
+        <p>
+          When an item is shipped, the courier name and tracking number (where available) are shown in
+          <a href="orders.html"><u>My orders</u></a> and sent to you by email.
+        </p>
+
+        <h2>6. Delivery attempts and Cash on Delivery</h2>
+        <ul>
+          <li>The courier will usually try to deliver more than once. Please keep your phone reachable and the address complete and correct.</li>
+          <li>For Cash on Delivery orders, please keep the exact amount ready.</li>
+          <li>If a parcel cannot be delivered because of a wrong address, an unreachable phone or refusal, it is returned to us or the seller. Any online payment made is refunded as described in our <a href="refund-policy.html"><u>Cancellation &amp; Refund Policy</u></a>, and repeated refused COD orders may lead to COD being turned off for the account.</li>
+        </ul>
+
+        <h2>7. Damaged or incorrect parcels</h2>
+        <p>
+          Please check the parcel when it arrives. If it is damaged, open or contains the wrong item, contact us within
+          <strong>48 hours</strong> of delivery with photos of the parcel and product (an unboxing video helps). We will
+          arrange a replacement, return or refund under our <a href="refund-policy.html"><u>Cancellation &amp; Refund Policy</u></a>.
+        </p>
+
+        <h2>8. Delays and lost parcels</h2>
+        <p>
+          If your order is much later than expected, write to <span data-biz-email><a href="mailto:rexbazaarofficial@gmail.com">rexbazaarofficial@gmail.com</a></span> with your order number. If a parcel is lost in
+          transit, we will resend it or refund you in full.
+        </p>
+
+        <h2>9. Contact</h2>
+        <p>Questions about shipping? See the business details below or our <a href="contact.html"><u>Contact page</u></a>.</p>
+
+        <div class="biz-card" id="biz-card">
+          <h2>Business details</h2>
+          <dl>
+            <dt>Trade name</dt><dd>RexBazaar</dd>
+            <dt>Operated by</dt><dd>Jack Roshan J (sole proprietor)</dd>
+            <dt>Address</dt><dd id="biz-address">Villupuram, Tamil Nadu, India</dd>
+            <dt>Email</dt><dd id="biz-email"><a href="mailto:rexbazaarofficial@gmail.com">rexbazaarofficial@gmail.com</a></dd>
+            <dt>WhatsApp support</dt><dd id="biz-wa"><a href="https://wa.me/917603830513">+91 76038 30513</a></dd>
+            <dt id="biz-phone-l" style="display:none">Phone</dt><dd id="biz-phone" style="display:none"></dd>
+            <dt id="biz-hours-l" style="display:none">Support hours</dt><dd id="biz-hours" style="display:none"></dd>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="wishlist.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // Fill business details from config.js (contact section), keeping safe fallbacks
+    (function () {
+      try {
+        var c = (window.BT_CONFIG && window.BT_CONFIG.contact) || {};
+        var esc = (window.BTUtil && window.BTUtil.escapeHtml) || function (s) {
+          return String(s).replace(/[&<>"']/g, function (m) {
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+          });
+        };
+        function $(id) { return document.getElementById(id); }
+        if (c.email) {
+          $('biz-email').innerHTML = '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>';
+        }
+        if (c.address) { $('biz-address').textContent = c.address; }
+        var wa = String(c.whatsapp1 || '').replace(/[^0-9]/g, '');
+        if (wa.length > 6) {
+          var nice = wa.length === 12 && wa.indexOf('91') === 0 ? '+91 ' + wa.slice(2, 7) + ' ' + wa.slice(7) : '+' + wa;
+          $('biz-wa').innerHTML = '<a href="https://wa.me/' + wa + '">' + esc(nice) + '</a>';
+        }
+        var phones = [c.phone1, c.phone2].filter(Boolean);
+        if (phones.length) {
+          $('biz-phone').innerHTML = phones.map(function (p) {
+            var d = String(p).replace(/[^0-9+]/g, '');
+            return '<a href="tel:' + esc(d) + '">' + esc(p) + '</a>';
+          }).join(', ');
+          $('biz-phone').style.display = ''; $('biz-phone-l').style.display = '';
+        }
+        if (c.hours) {
+          $('biz-hours').textContent = c.hours;
+          $('biz-hours').style.display = ''; $('biz-hours-l').style.display = '';
+        }
+        var em = document.querySelectorAll('[data-biz-email]');
+        for (var i = 0; i < em.length; i++) {
+          var addr = c.email || 'rexbazaarofficial@gmail.com';
+          em[i].innerHTML = '<a href="mailto:' + esc(addr) + '">' + esc(addr) + '</a>';
+        }
+      } catch (e) { /* page still works with the fallback details */ }
+    })();
+  </script>
+</body>
+</html>
