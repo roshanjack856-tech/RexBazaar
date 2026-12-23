@@ -789,6 +789,44 @@
   /* ------------------------------------------------------------
      FOOTER: make sure the legal pages are linked on every page
   ------------------------------------------------------------ */
+  /* Desktop menu icon + pages drawer (all pages) */
+  function siteMenuDrawer() {
+    if (document.getElementById('rb-menu-style')) return;
+    var st = document.createElement('style');
+    st.id = 'rb-menu-style';
+    st.textContent = '    .rb-mbtn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(0,0,0,.18);border-radius:10px;background:#fff;color:#111;cursor:pointer;padding:0;margin-right:10px;flex:0 0 auto}    .rb-mbtn:hover{background:#f3f3f3}    .rb-mbtn.rb-float{position:fixed;top:14px;left:14px;z-index:900;box-shadow:0 2px 8px rgba(0,0,0,.15)}    @media (min-width:901px){.rb-mbtn{display:inline-flex}}    .rb-dback{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:.2s;z-index:1000}    .rb-drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:85vw;background:#fff;z-index:1001;transform:translateX(-100%);transition:transform .25s;overflow-y:auto;box-shadow:4px 0 20px rgba(0,0,0,.2);padding:16px 14px 30px}    .rb-open .rb-dback{opacity:1;visibility:visible}    .rb-open .rb-drawer{transform:none}    .rb-drawer .rb-dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}    .rb-drawer .rb-dh b{font-size:1.2rem}    .rb-drawer .rb-x{border:0;background:#f1f1f1;border-radius:8px;width:36px;height:36px;font-size:20px;cursor:pointer}    .rb-drawer h4{margin:16px 8px 6px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#777}    .rb-drawer a{display:block;padding:11px 12px;border-radius:8px;color:#111;text-decoration:none;font-weight:500}    .rb-drawer a:hover{background:#f1f1f1}  ';
+    document.head.appendChild(st);
+    // Menu icon (opens a drawer listing all pages) - shown on desktop like the mobile menu icon
+    (function () {
+      function build() {
+        if (document.getElementById('rb-drawer')) return;
+        var main = [['Home','index.html'],['Shop','shop.html'],['Products','products.html'],['Services','services.html'],['About','about.html'],['Contact','contact.html'],['FAQs','faq.html']];
+        var legal = [['Terms & Conditions','terms-and-conditions.html'],['Privacy Policy','privacy-policy.html'],['Cancellation & Refund','refund-policy.html'],['Shipping Policy','shipping-policy.html']];
+        var acct = [['Cart','cart.html'],['Wishlist','wishlist.html'],['My orders','orders.html'],['Sign in','login.html']];
+        function list(t, a) { return '<h4>' + t + '</h4>' + a.map(function (l) { return '<a href="' + l[1] + '">' + l[0].replace(/&/g, '&amp;') + '</a>'; }).join(''); }
+        var wrap = document.createElement('div');
+        wrap.id = 'rb-drawer';
+        wrap.innerHTML = '<div class="rb-dback"></div><aside class="rb-drawer" aria-label="Site menu"><div class="rb-dh"><b>RexBazaar</b><button class="rb-x" type="button" aria-label="Close menu">&times;</button></div>' +
+          list('Pages', main) + list('Policies', legal) + list('Account', acct) + '</aside>';
+        document.body.appendChild(wrap);
+        function close() { wrap.classList.remove('rb-open'); }
+        wrap.querySelector('.rb-dback').addEventListener('click', close);
+        wrap.querySelector('.rb-x').addEventListener('click', close);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'rb-mbtn'; btn.setAttribute('aria-label', 'Open menu');
+        btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+        btn.addEventListener('click', function () { wrap.classList.add('rb-open'); });
+        var row = document.querySelector('#site-header .nav-row-inner');
+        if (row) { row.insertBefore(btn, row.firstChild); } else { btn.className += ' rb-float'; document.body.appendChild(btn); }
+      }
+      var tries = 0;
+      (function wait() {
+        if (document.querySelector('#site-header .nav-row-inner') || ++tries > 20) build(); else setTimeout(wait, 150);
+      })();
+    })();
+  }
+
   function legalFooterLinks() {
     var wanted = [
       ['terms-and-conditions.html', 'Terms and conditions'],
@@ -830,6 +868,7 @@
     setupTop();
     welcomeLogin();
     legalFooterLinks();
+    siteMenuDrawer();
     if (!P) return;
 
     loadProducts().then(function (all) {
