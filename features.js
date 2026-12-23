@@ -785,11 +785,51 @@
      START
   ========================================================== */
 
+
+  /* ------------------------------------------------------------
+     FOOTER: make sure the legal pages are linked on every page
+  ------------------------------------------------------------ */
+  function legalFooterLinks() {
+    var wanted = [
+      ['terms-and-conditions.html', 'Terms and conditions'],
+      ['shipping-policy.html', 'Shipping policy'],
+      ['refund-policy.html', 'Refund and return policy'],
+      ['privacy-policy.html', 'Privacy policy']
+    ];
+
+    function add() {
+      var foot = document.querySelector('.site-footer');
+      if (!foot) return false;
+      var ref = foot.querySelector('a[href="privacy-policy.html"]') ||
+                foot.querySelector('a[href="contact.html"]');
+      var list = ref && ref.closest ? ref.closest('ul') : null;
+      if (!list) return false;
+      wanted.forEach(function (w) {
+        if (foot.querySelector('a[href="' + w[0] + '"]')) return;
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = w[0];
+        a.textContent = w[1];
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      return true;
+    }
+
+    if (add() || !('MutationObserver' in window)) return;
+    var obs = new MutationObserver(function () {
+      if (add()) obs.disconnect();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { obs.disconnect(); }, 15000);
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
     setupTop();
     welcomeLogin();
+    legalFooterLinks();
     if (!P) return;
 
     loadProducts().then(function (all) {
