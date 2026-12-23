@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms and Conditions | RexBazaar</title>
+  <meta name="description" content="RexBazaar terms and conditions for buying from our online store and marketplace.">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    .prose ul.legal-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+    .prose ul.legal-nav li{list-style:none;margin:0;padding:0}
+    .prose ul.legal-nav li::before,.prose ul.legal-nav li::marker{content:none}
+    .legal-nav a{display:inline-block;padding:7px 14px;border:1px solid #d9d9d9;border-radius:999px;font-size:14px;text-decoration:none;color:inherit}
+    .legal-nav a[aria-current="page"]{background:#111;border-color:#111;color:#fff}
+    .biz-card{border:1px solid #e3e3e3;border-radius:12px;padding:16px 18px;margin:18px 0 6px;background:#fafafa}
+    .biz-card h2{margin-top:0!important;font-size:1.05rem}
+    .biz-card dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+    .biz-card dt{font-weight:600}
+    .biz-card dd{margin:0;word-break:break-word}
+    .legal-meta{color:#666;font-size:14px}
+    @media (max-width:560px){.biz-card dl{grid-template-columns:1fr}.biz-card dt{margin-top:6px}}
+  </style>
+</head>
+<body data-page="terms-and-conditions">
+
+  <!-- Header, mobile menu and WhatsApp button are built by script.js -->
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <h1>Terms &amp; Conditions</h1>
+        <p>The rules for using RexBazaar and placing orders.</p>
+      </div>
+    </section>
+
+    <div class="container page-body">
+      <div class="prose">
+        <ul class="legal-nav" aria-label="Policies"><li><a href="terms-and-conditions.html" aria-current="page">Terms &amp; Conditions</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="refund-policy.html">Cancellation &amp; Refund</a></li><li><a href="shipping-policy.html">Shipping Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+        <p class="legal-meta"><strong>Last updated:</strong> 23 December 2026</p>
+
+        <h2>1. About RexBazaar</h2>
+        <p>
+          RexBazaar (&ldquo;RexBazaar&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an online store and marketplace operated by
+          Jack Roshan J as a sole proprietor, based in Villupuram, Tamil Nadu, India. The website lets buyers
+          order products sold directly by RexBazaar and products listed by independent sellers. By using this website, creating an account or
+          placing an order you agree to these Terms and Conditions, our
+          <a href="privacy-policy.html"><u>Privacy Policy</u></a>,
+          <a href="refund-policy.html"><u>Cancellation &amp; Refund Policy</u></a> and
+          <a href="shipping-policy.html"><u>Shipping Policy</u></a>. If you do not agree, please do not use the website.
+        </p>
+
+        <h2>2. How the store and marketplace work</h2>
+        <ul>
+          <li><strong>Our own products:</strong> some products are sold directly by RexBazaar. For these, RexBazaar is the seller and is responsible for the listing, quality and dispatch of your order.</li>
+          <li><strong>Seller products:</strong> other products are listed and sold by independent sellers. RexBazaar provides the platform, order handling and payment collection, and each seller is responsible for the accuracy of their listings, the quality and legality of their products, and for packing and dispatching your order.</li>
+          <li>An order containing products from more than one seller, or from us and a seller, may be shipped in separate parcels.</li>
+          <li>Whether a product is ours or a seller&rsquo;s, you can contact RexBazaar about your order and we will help resolve it.</li>
+        </ul>
+
+        <h2>3. Eligibility and your account</h2>
+        <ul>
+          <li>You must be at least 18 years old and able to enter into a binding contract under Indian law to place an order.</li>
+          <li>You must give accurate information (name, phone number, delivery address) and keep your login details safe. You are responsible for activity under your account.</li>
+          <li>We may suspend or close an account that is used for fraud, abuse or in breach of these Terms.</li>
+        </ul>
+
+        <h2>4. Prices and availability</h2>
+        <ul>
+          <li>All prices are in Indian Rupees (&#8377;). The amount shown at checkout is the amount you pay.</li>
+          <li>Products are subject to availability. If a product becomes unavailable, or a price or description was shown incorrectly, we may cancel the affected item and refund any amount you have paid for it.</li>
+          <li>Product images are for illustration. Actual colour, packaging or appearance may differ slightly.</li>
+        </ul>
+
+        <h2>5. Placing an order</h2>
+        <p>
+          Placing an order is an offer to buy. An order is confirmed when it appears in your account as confirmed
+          or when we send you an order confirmation. We may decline or cancel an order, for example because of
+          stock, pricing errors, suspected fraud or an undeliverable address, and will refund any money paid for it.
+        </p>
+
+        <h2>6. Payments</h2>
+        <ul>
+          <li><strong>Cash on Delivery (COD)</strong> is offered on eligible products. Please keep the exact amount ready at delivery.</li>
+          <li><strong>Online payment</strong> is processed by Razorpay using the methods it supports (for example UPI, cards, net banking and wallets). Payment is handled on Razorpay&rsquo;s secure window. We do not see or store your card or bank credentials.</li>
+          <li>If money is deducted but your order is not confirmed, the amount is normally returned to your original payment method automatically by the payment provider or bank, usually within 5&ndash;7 working days. If it is not, write to us with your payment reference.</li>
+          <li>Bank and payment provider charges or limits, if any, are set by them and not by RexBazaar.</li>
+        </ul>
+
+        <h2>7. Shipping, cancellation, returns and refunds</h2>
+        <p>
+          These are explained in our <a href="shipping-policy.html"><u>Shipping Policy</u></a> and
+          <a href="refund-policy.html"><u>Cancellation &amp; Refund Policy</u></a>, which form part of these Terms.
+        </p>
+
+        <h2>8. Acceptable use</h2>
+        <p>You agree not to:</p>
+        <ul>
+          <li>use the website for anything unlawful, fraudulent or misleading;</li>
+          <li>place orders you do not intend to accept, or give false delivery details;</li>
+          <li>attempt to break, overload or gain unauthorised access to the website, other accounts or our systems;</li>
+          <li>copy, scrape or resell the content of the website without our written permission.</li>
+        </ul>
+
+        <h2>9. Sellers</h2>
+        <p>
+          Sellers on RexBazaar must provide true and lawful product information and ship the products they list.
+          We may remove listings or suspend sellers who break our rules or the law. Sellers are bound by separate seller terms.
+          Products sold directly by RexBazaar are listed and dispatched by us and follow the same policies.
+        </p>
+
+        <h2>10. Intellectual property</h2>
+        <p>
+          The RexBazaar name, logo, design and website content belong to us or are used with permission. Product
+          names, images and descriptions belong to the respective sellers or brand owners. You may not use them
+          except for normal browsing and ordering.
+        </p>
+
+        <h2>11. Limitation of liability</h2>
+        <p>
+          To the extent permitted by law, RexBazaar is not liable for indirect or consequential loss, or for delays
+          or failures caused by events outside our reasonable control (for example courier disruption, natural
+          events or internet failure). Our total liability for any order is limited to the amount you paid for that
+          order. Nothing in these Terms limits any right you have under the Consumer Protection Act, 2019 or other
+          law that cannot be limited.
+        </p>
+
+        <h2>12. Third-party links and services</h2>
+        <p>
+          The website may link to or rely on third-party services (for example Razorpay for payments, Google for
+          sign-in, courier partners). Their own terms and privacy policies apply to their services.
+        </p>
+
+        <h2>13. Governing law and disputes</h2>
+        <p>
+          These Terms are governed by the laws of India. Subject to any consumer right to approach a forum
+          elsewhere, courts at Villupuram, Tamil Nadu have jurisdiction over disputes. Please contact us first so
+          we can try to resolve your concern.
+        </p>
+
+        <h2>14. Grievance Officer</h2>
+        <p>
+          In line with the Consumer Protection (E-Commerce) Rules, 2020, complaints can be sent to our Grievance Officer:
+        </p>
+        <ul>
+          <li><strong>Name:</strong> Jack Roshan J</li>
+          <li><strong>Email:</strong> <span data-biz-email><a href="mailto:rexbazaarofficial@gmail.com">rexbazaarofficial@gmail.com</a></span></li>
+        </ul>
+        <p>We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
+
+        <h2>15. Changes to these Terms</h2>
+        <p>
+          We may update these Terms from time to time. The &ldquo;Last updated&rdquo; date above shows the latest
+          version. Orders are governed by the Terms in force when the order is placed.
+        </p>
+
+        <h2>16. Contact</h2>
+        <p>Questions about these Terms? See our <a href="contact.html"><u>Contact page</u></a> or the business details below.</p>
+
+        <div class="biz-card" id="biz-card">
+          <h2>Business details</h2>
+          <dl>
+            <dt>Trade name</dt><dd>RexBazaar</dd>
+            <dt>Operated by</dt><dd>Jack Roshan J (sole proprietor)</dd>
+            <dt>Address</dt><dd id="biz-address">Villupuram, Tamil Nadu, India</dd>
+            <dt>Email</dt><dd id="biz-email"><a href="mailto:rexbazaarofficial@gmail.com">rexbazaarofficial@gmail.com</a></dd>
+            <dt>WhatsApp support</dt><dd id="biz-wa"><a href="https://wa.me/917603830513">+91 76038 30513</a></dd>
+            <dt id="biz-phone-l" style="display:none">Phone</dt><dd id="biz-phone" style="display:none"></dd>
+            <dt id="biz-hours-l" style="display:none">Support hours</dt><dd id="biz-hours" style="display:none"></dd>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="wishlist.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // Fill business details from config.js (contact section), keeping safe fallbacks
+    (function () {
+      try {
+        var c = (window.BT_CONFIG && window.BT_CONFIG.contact) || {};
+        var esc = (window.BTUtil && window.BTUtil.escapeHtml) || function (s) {
+          return String(s).replace(/[&<>"']/g, function (m) {
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+          });
+        };
+        function $(id) { return document.getElementById(id); }
+        if (c.email) {
+          $('biz-email').innerHTML = '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>';
+        }
+        if (c.address) { $('biz-address').textContent = c.address; }
+        var wa = String(c.whatsapp1 || '').replace(/[^0-9]/g, '');
+        if (wa.length > 6) {
+          var nice = wa.length === 12 && wa.indexOf('91') === 0 ? '+91 ' + wa.slice(2, 7) + ' ' + wa.slice(7) : '+' + wa;
+          $('biz-wa').innerHTML = '<a href="https://wa.me/' + wa + '">' + esc(nice) + '</a>';
+        }
+        var phones = [c.phone1, c.phone2].filter(Boolean);
+        if (phones.length) {
+          $('biz-phone').innerHTML = phones.map(function (p) {
+            var d = String(p).replace(/[^0-9+]/g, '');
+            return '<a href="tel:' + esc(d) + '">' + esc(p) + '</a>';
+          }).join(', ');
+          $('biz-phone').style.display = ''; $('biz-phone-l').style.display = '';
+        }
+        if (c.hours) {
+          $('biz-hours').textContent = c.hours;
+          $('biz-hours').style.display = ''; $('biz-hours-l').style.display = '';
+        }
+        var em = document.querySelectorAll('[data-biz-email]');
+        for (var i = 0; i < em.length; i++) {
+          var addr = c.email || 'rexbazaarofficial@gmail.com';
+          em[i].innerHTML = '<a href="mailto:' + esc(addr) + '">' + esc(addr) + '</a>';
+        }
+      } catch (e) { /* page still works with the fallback details */ }
+    })();
+  </script>
+</body>
+</html>
