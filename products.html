@@ -13,20 +13,20 @@
   <style>
     /* ===== Products page - minimal catalogue layout ===== */
     .pv{--ink:#111;--mut:#6b6b6b;--line:#dcdcdc;--bg:#f2f2f0;--card:#fff;
-      background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;
-      background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:4px 4px;
-      padding:22px 0 60px}
+      background:#fff;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;
+      padding:24px 0 70px}
     .pv *{box-sizing:border-box}
-    .pv-wrap{max-width:1320px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:start}
+    .pv-wrap{max-width:1280px;margin:0 auto;padding:0;display:grid;grid-template-columns:250px 1fr;gap:0;align-items:start;background:#f8f8f8;border-radius:22px;box-shadow:0 8px 40px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);width:calc(100% - 40px)}
+    .pv-main{padding:22px 26px 30px;min-width:0}
     .pv-crumb{font-size:.78rem;color:var(--mut);margin:0 0 6px}
     .pv-crumb a{color:var(--mut);text-decoration:none}.pv-crumb a:hover{color:var(--ink)}
     .pv-title,.pv-side h2{font-family:'DM Sans',system-ui,sans-serif}
     .pv-title{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 16px}
 
     /* sidebar */
-    .pv-side{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px}
+    .pv-side{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;padding:22px 20px;border-right:1px solid #e8e8e8;scrollbar-width:thin;scrollbar-color:#ccc transparent}
     .pv-side h2{font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
-    .pv-grp{border-bottom:1px solid var(--line);padding:14px 0}
+    .pv-grp{border-bottom:1px solid #e8e8e8;padding:14px 0}
     .pv-grp>button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:600;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
     .pv-grp>button:after{content:'›';transform:rotate(90deg);transition:.2s;font-size:1.2rem;color:var(--mut)}
     .pv-grp.closed>button:after{transform:rotate(0)}
@@ -42,13 +42,13 @@
 
     /* top controls */
     .pv-top{display:flex;gap:16px;align-items:stretch;margin-bottom:16px;flex-wrap:wrap}
-    .pv-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:#e4e4e2;padding:0 14px;min-height:46px;border-radius:3px}
+    .pv-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:#ededed;padding:0 14px;min-height:46px;border-radius:10px}
     .pv-search svg{flex:0 0 auto}
     .pv-search input{all:unset;flex:1;font-size:.92rem;min-width:0}
     .pv-sort{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mut)}
-    .pv-sort select{border:1px solid var(--line);background:#fff;padding:11px 12px;font:inherit;color:var(--ink);border-radius:3px}
+    .pv-sort select{border:1px solid #e4e4e4;background:#fff;padding:11px 12px;font:inherit;color:var(--ink);border-radius:10px}
     .pv-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-    .pv-cats button{all:unset;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.55);padding:8px 16px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+    .pv-cats button{all:unset;cursor:pointer;border:1px solid #e4e4e4;border-radius:9px;background:#fff;padding:9px 16px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
     .pv-cats button:hover{border-color:var(--ink)}
     .pv-cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
     .pv-count{font-size:.82rem;color:var(--mut);margin:0 0 14px}
@@ -56,18 +56,19 @@
     /* grid + cards */
     .pv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
     .pv-card{position:relative;display:flex;flex-direction:column;min-width:0}
-    .pv-img{position:relative;display:block;aspect-ratio:1/1.12;background:#eceef3;overflow:hidden;border:1px solid #e3e3e3}
-    .pv-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+    .pv-card{background:#fff;border-radius:14px;padding:10px 10px 14px;box-shadow:0 1px 10px rgba(0,0,0,.05)}
+    .pv-img{position:relative;display:block;aspect-ratio:1/1;background:#fff;overflow:hidden;border-radius:10px}
+    .pv-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .45s}
     .pv-card:hover .pv-img img{transform:scale(1.04)}
-    .pv-badge{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;font-size:.68rem;letter-spacing:.06em;padding:4px 8px;font-weight:700}
+    .pv-badge{position:absolute;left:8px;top:8px;border-radius:6px;background:var(--ink);color:#fff;font-size:.68rem;letter-spacing:.06em;padding:4px 8px;font-weight:700}
     .pv-oos{position:absolute;inset:auto 0 0 0;background:rgba(255,255,255,.9);text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px;font-weight:700}
-    .pv-wish{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-content:center;font-size:1.1rem;box-shadow:0 1px 6px rgba(0,0,0,.15)}
-    .pv-body{padding:10px 2px 0;display:flex;flex-direction:column;gap:4px}
+    .pv-wish{position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-content:center;font-size:1.1rem;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+    .pv-body{padding:10px 6px 0;display:flex;flex-direction:column;gap:4px;text-align:center;align-items:center}
     .pv-cat{font-size:.72rem;color:var(--mut);margin:0}
-    .pv-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-    .pv-name{font-weight:600;font-size:.93rem;color:var(--ink);text-decoration:none;line-height:1.3}
+    .pv-row{display:flex;flex-direction:column;align-items:center;gap:2px}
+    .pv-name{font-weight:700;font-size:.95rem;color:var(--ink);text-decoration:none;line-height:1.3}
     .pv-name:hover{text-decoration:underline}
-    .pv-price{font-weight:700;font-size:.93rem;white-space:nowrap}
+    .pv-price{font-weight:500;font-size:.88rem;white-space:nowrap;color:#444}
     .pv-price small{font-weight:500;color:var(--mut);font-size:.7rem;margin-right:3px}
     .pv-empty{padding:60px 0;text-align:center;color:var(--mut)}
     .pv-empty a,.pv-empty button{color:var(--ink)}
@@ -78,15 +79,16 @@
     .pv-fx{all:unset;display:none;cursor:pointer}
     @media (max-width:1100px){.pv-grid{grid-template-columns:repeat(2,1fr)}}
     @media (max-width:900px){
-      .pv-wrap{grid-template-columns:1fr;padding:0 16px;gap:0}
+      .pv-wrap{grid-template-columns:1fr;width:calc(100% - 20px);border-radius:16px}
+      .pv-main{padding:16px 12px 24px}
       .pv-fbtn{display:inline-block}
-      .pv-side{position:fixed;inset:0 auto 0 0;width:300px;max-width:88vw;background:#fff;z-index:1100;transform:translateX(-102%);transition:transform .25s;padding:20px 18px;max-height:none;top:0;box-shadow:4px 0 22px rgba(0,0,0,.25)}
+      .pv-side{position:fixed;inset:0 auto 0 0;width:300px;max-width:88vw;background:#fff;border-right:0;z-index:1100;transform:translateX(-102%);transition:transform .25s;padding:20px 18px;max-height:none;top:0;box-shadow:4px 0 22px rgba(0,0,0,.25)}
       .pv-side.open{transform:none}
       .pv-fx{display:block;position:absolute;right:16px;top:10px;font-size:26px}
       .pv-shade{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1099;opacity:0;visibility:hidden;transition:.2s}
       .pv-shade.open{opacity:1;visibility:visible}
     }
-    @media (max-width:520px){.pv-grid{gap:18px 12px}.pv-name{font-size:.85rem}.pv-price{font-size:.85rem}.pv-row{flex-direction:column;gap:2px}}
+    @media (max-width:520px){.pv-grid{gap:12px}.pv-name{font-size:.85rem}.pv-price{font-size:.85rem}.pv-row{flex-direction:column;gap:2px}}
   </style>
 </head>
 <body data-page="products">
@@ -115,7 +117,7 @@
       </aside>
       <div class="pv-shade" id="pv-shade"></div>
 
-      <section>
+      <section class="pv-main">
         <p class="pv-crumb"><a href="index.html">Home</a> / Products</p>
         <h1 class="pv-title">Products</h1>
 
