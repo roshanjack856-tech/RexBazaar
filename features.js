@@ -916,6 +916,43 @@
     })();
   }
 
+  /* Home page: remove the category strip (Tees/Shoes/...) and the promo banners (Today's offers / Wholesale) */
+  function hideHomeBanners() {
+    var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+    if (!onHome) return;
+    function norm(el) { return (el.textContent || '').replace(/\s+/g, ' ').toUpperCase(); }
+    function smallest(words, root) {
+      var best = null, all = root.querySelectorAll('section, div, ul, nav, article');
+      for (var i = 0; i < all.length; i++) {
+        var t = norm(all[i]), ok = true;
+        for (var w = 0; w < words.length; w++) { if (t.indexOf(words[w]) === -1) { ok = false; break; } }
+        if (!ok) continue;
+        if (!best || all[i].contains(best) === false && best.contains(all[i])) best = all[i];
+      }
+      return best;
+    }
+    function safeHide(el, main) {
+      if (!el || el === main || el === document.body) return;
+      // prefer hiding the whole <section> if it holds nothing else important
+      var sec = el.closest('section');
+      var target = el;
+      if (sec && sec !== main && !sec.querySelector('h1, #product-grid, [data-page-hero], .hero-copy')) target = sec;
+      if (target.getAttribute('data-hidden-banner')) return;
+      target.setAttribute('data-hidden-banner', '1');
+      target.style.setProperty('display', 'none', 'important');
+    }
+    function run() {
+      var main = document.getElementById('main') || document.querySelector('main');
+      if (!main) return;
+      safeHide(smallest(['TEES', 'SHOES', 'ELECTRONICS'], main), main);
+      safeHide(smallest(["TODAY'S OFFERS", 'WHOLESALE', 'SHOP NOW'], main) || smallest(["TODAY'S OFFERS", 'WHOLESALE'], main), main);
+      var reels = main.querySelectorAll('.reel-offers, .reel-bulk');
+      for (var i = 0; i < reels.length; i++) safeHide(reels[i], main);
+    }
+    run();
+    var n = 0, t = setInterval(function () { run(); if (++n > 20) clearInterval(t); }, 400);
+  }
+
   function legalFooterLinks() {
     var wanted = [
       ['terms-and-conditions.html', 'Terms and conditions'],
@@ -959,6 +996,7 @@
     legalFooterLinks();
     siteMenuDrawer();
     checkoutUI();
+    hideHomeBanners();
     if (!P) return;
 
     loadProducts().then(function (all) {
