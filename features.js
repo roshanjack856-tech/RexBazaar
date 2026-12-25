@@ -849,6 +849,73 @@
     })();
   }
 
+  /* Checkout page: modern layout (CSS file + title/stepper) */
+  function checkoutUI() {
+    if (!document.body || document.body.getAttribute('data-page') !== 'checkout') return;
+    if (!document.getElementById('co-ui-css')) {
+      var l = document.createElement('link');
+      l.id = 'co-ui-css'; l.rel = 'stylesheet'; l.href = 'checkout-ui.css';
+      document.head.appendChild(l);
+    }
+    var tries = 0;
+    (function wait() {
+      var body = document.querySelector('main .page-body');
+      if (!body) { if (++tries < 40) setTimeout(wait, 150); return; }
+      if (!document.getElementById('co-head')) {
+        var h = document.createElement('div');
+        h.id = 'co-head';
+        h.innerHTML =
+          '<div class="co-head"><a class="co-back" href="cart.html" aria-label="Back to cart">&larr;</a>' +
+          '<a class="co-logo" href="index.html"><svg width="34" height="34" viewBox="0 0 24 24" fill="#F36B21"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 01-1.5 1.3H7.7a1.5 1.5 0 01-1.5-1.3z"/><path d="M8.5 8V6.5a3.5 3.5 0 017 0V8" fill="none" stroke="#F36B21" stroke-width="1.8" stroke-linecap="round"/></svg><span>REX<b>BAZAAR</b></span></a></div>' +
+          '<h1 class="co-title">Checkout</h1>' +
+          '<div class="co-steps" aria-label="Checkout steps">' +
+            '<div class="co-step on"><i>1</i>Information</div><span class="co-line"></span>' +
+            '<div class="co-step"><i>2</i>Shipping</div><span class="co-line"></span>' +
+            '<div class="co-step"><i>3</i>Payment</div>' +
+          '</div>';
+        body.insertBefore(h, body.firstChild);
+      }
+      // item count badge on the order summary heading
+      function decorate(li) {
+        if (li.getAttribute('data-co')) return;
+        var sp = li.querySelectorAll(':scope > span');
+        if (sp.length < 2) return;
+        li.setAttribute('data-co', '1');
+        var txt = sp[0].textContent, price = sp[1].textContent;
+        var m = txt.match(/^(.*?)\s*\(([^)]*)\)\s*\u00d7\s*(\d+)\s*$/);
+        var name = m ? m[1] : txt, pack = m ? m[2] : '', qty = m ? m[3] : '';
+        var img = '';
+        try {
+          var P = window.BTProducts, list = (P && P.getAll && P.getAll()) || [];
+          for (var i = 0; i < list.length; i++) {
+            if (String(list[i].name).trim() === name.trim()) { img = P.imageFor(list[i]); break; }
+          }
+        } catch (e) {}
+        function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+        li.innerHTML =
+          '<div class="co-img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(name) + '">' : '\uD83D\uDECD\uFE0F') + '</div>' +
+          '<div class="co-info"><b>' + esc(name) + '</b>' + (pack ? '<small>' + esc(pack) + '</small>' : '') + (qty ? '<small>Quantity: ' + esc(qty) + '</small>' : '') + '</div>' +
+          '<strong>' + esc(price) + '</strong>';
+      }
+      function badge() {
+        var s = document.getElementById('checkout-summary');
+        if (!s) return;
+        s.querySelectorAll('.summary-list li').forEach(decorate);
+        var h2 = s.querySelector('h2');
+        var n = s.querySelectorAll('.summary-list li').length;
+        if (h2 && n && !h2.querySelector('.co-count')) {
+          var b = document.createElement('span'); b.className = 'co-count'; b.textContent = '(' + n + ')';
+          h2.appendChild(b);
+        }
+      }
+      var s = document.getElementById('checkout-summary');
+      if (s && window.MutationObserver) {
+        new MutationObserver(badge).observe(s, { childList: true });
+      }
+      badge();
+    })();
+  }
+
   function legalFooterLinks() {
     var wanted = [
       ['terms-and-conditions.html', 'Terms and conditions'],
@@ -891,6 +958,7 @@
     welcomeLogin();
     legalFooterLinks();
     siteMenuDrawer();
+    checkoutUI();
     if (!P) return;
 
     loadProducts().then(function (all) {
