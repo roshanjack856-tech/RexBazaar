@@ -916,6 +916,65 @@
     })();
   }
 
+  /* Home page: "Shop by Category" cards - Nighties / Fancy Items (replaces the old Shirts / Pants / New Arrivals block) */
+  function homeSlider(anchor) {
+    if (document.getElementById('rb-hs')) return;
+    if (!document.getElementById('rb-hs-font')) {
+      var fl = document.createElement('link'); fl.id = 'rb-hs-font'; fl.rel = 'stylesheet';
+      fl.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap';
+      document.head.appendChild(fl);
+    }
+    if (!document.getElementById('rb-hs-style')) {
+      var st = document.createElement('style'); st.id = 'rb-hs-style';
+      st.textContent =
+        '#rb-hs{background:#fff;padding:56px 16px 70px;font-family:Inter,system-ui,sans-serif;color:#1c2333;text-align:center}' +
+        '#rb-hs .hs-pill{display:inline-flex;align-items:center;gap:8px;background:#f3f4f7;border-radius:999px;padding:8px 18px;font-size:.85rem;font-weight:600;color:#111}' +
+        '#rb-hs .hs-pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#7b7f8c}' +
+        '#rb-hs h2{margin:18px 0 12px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.15;background:linear-gradient(90deg,#0b0f1a 55%,#9aa0ae);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}' +
+        '#rb-hs .hs-sub{max-width:620px;margin:0 auto 38px;color:#5f6b82;font-size:1.05rem;line-height:1.6}' +
+        '#rb-hs .hs-grid{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;max-width:1100px;margin:0 auto}' +
+        '#rb-hs .hs-card{position:relative;flex:1 1 320px;max-width:340px;text-decoration:none;color:inherit;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(15,23,42,.14);transition:transform .3s,box-shadow .3s;display:block}' +
+        '#rb-hs .hs-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(15,23,42,.2)}' +
+        '#rb-hs .hs-img{position:relative;height:300px;background-size:cover;background-position:center;display:grid;place-content:center}' +
+        '#rb-hs .hs-img svg{width:58%;max-width:190px;height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.25))}' +
+        '#rb-hs .hs-img:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(20,24,40,.55),transparent)}' +
+        '#rb-hs .hs-chip{position:absolute;z-index:2;left:22px;top:22px;padding:11px 20px;border-radius:14px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-weight:700;font-size:1rem}' +
+        '#rb-hs .hs-go{position:absolute;z-index:2;right:22px;bottom:34px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:22px;display:grid;place-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}' +
+        '#rb-hs .hs-info{position:relative;z-index:3;margin:-26px 18px 18px;background:#fbfcfe;border-radius:22px;padding:26px 16px 24px;box-shadow:0 -6px 20px rgba(15,23,42,.06)}' +
+        '#rb-hs .hs-info b{display:block;font-size:1.5rem;font-weight:700;color:#1c2333}' +
+        '#rb-hs .hs-info span{display:block;margin-top:6px;color:#6b7690;font-size:.92rem}' +
+        '@media(max-width:700px){#rb-hs{padding:40px 14px 50px}#rb-hs .hs-card{max-width:100%}#rb-hs .hs-img{height:240px}}';
+      document.head.appendChild(st);
+    }
+    var nightie = '<svg viewBox="0 0 200 260" aria-hidden="true"><path d="M70 10q30 16 60 0l8 40q-6 14-6 30l22 150q-56 28-112 0L64 80q0-16-6-30z" fill="#fff4f8" stroke="#f3b6cc" stroke-width="3"/><path d="M70 10q-8 22-6 42M130 10q8 22 6 42" fill="none" stroke="#f3b6cc" stroke-width="3"/><path d="M62 160q38 22 76 0M56 200q44 24 88 0" fill="none" stroke="#e98fb0" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M84 52q16 18 32 0" fill="none" stroke="#e98fb0" stroke-width="3"/><circle cx="100" cy="78" r="6" fill="#e98fb0"/></svg>';
+    var fancy = '<svg viewBox="0 0 220 240" aria-hidden="true"><circle cx="82" cy="130" r="62" fill="none" stroke="#ffd66b" stroke-width="12"/><circle cx="82" cy="130" r="62" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/><circle cx="132" cy="142" r="52" fill="none" stroke="#f08ad0" stroke-width="12"/><circle cx="132" cy="142" r="52" fill="none" stroke="#ffe1f4" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M96 20l14 22-14 14-14-14z" fill="#ffd66b" stroke="#fff3c4" stroke-width="3"/><path d="M168 38l10 16-10 10-10-10z" fill="#f08ad0" stroke="#ffe1f4" stroke-width="3"/><path d="M40 40l6 10-6 6-6-6z" fill="#fff3c4"/></svg>';
+    // To use real photos, add cat-nighties.jpg and cat-fancy.jpg to the site folder (same level as index.html)
+    var cards = [
+      { name: 'Nighties', sub: 'Soft, comfy night wear', bg: 'linear-gradient(145deg,#e0518a,#8e1a4a)', art: nightie, photo: 'cat-nighties.jpg', href: 'products.html?q=nighty' },
+      { name: 'Fancy Items', sub: 'Bangles, accessories & more', bg: 'linear-gradient(145deg,#8a4fc4,#3d1a6b)', art: fancy, photo: 'cat-fancy.jpg', href: 'products.html?q=fancy' }
+    ];
+    var sec = document.createElement('section');
+    sec.id = 'rb-hs'; sec.setAttribute('aria-label', 'Shop by category');
+    sec.innerHTML =
+      '<span class="hs-pill">Discover Collections</span><br><h2>Shop by Category</h2>' +
+      '<p class="hs-sub">Explore our carefully curated collections designed for every aspect of your lifestyle</p>' +
+      '<div class="hs-grid">' + cards.map(function (c, i) {
+        return '<a class="hs-card" href="' + c.href + '"><div class="hs-img" data-i="' + i + '" style="background-image:' + c.bg + '">' + c.art +
+          '<span class="hs-chip">' + c.name + '</span><span class="hs-go" aria-hidden="true">&rarr;</span></div>' +
+          '<div class="hs-info"><b>' + c.name + '</b><span>' + c.sub + '</span></div></a>';
+      }).join('') + '</div>';
+    anchor.parentNode.insertBefore(sec, anchor);
+    // use real photos automatically if they exist
+    cards.forEach(function (c, i) {
+      var im = new Image();
+      im.onload = function () {
+        var box = sec.querySelector('.hs-img[data-i="' + i + '"]');
+        if (box) { box.style.backgroundImage = 'url(' + c.photo + ')'; var s = box.querySelector('svg'); if (s) s.style.display = 'none'; }
+      };
+      im.src = c.photo;
+    });
+  }
+
   /* Home page: remove the category strip (Tees/Shoes/...), the promo banners (Today's offers / Wholesale)
      and the "Shop by Category" collection section */
   function hideHomeBanners() {
@@ -951,7 +1010,16 @@
     function run() {
       hide(common(['TEES', 'SHOES', 'ELECTRONICS']));
       hide(common(["TODAY'S OFFERS", 'WHOLESALE']));
-      hide(common(['SHOP BY CATEGORY']));
+      var cat = common(['SHOP BY CATEGORY']);
+      if (cat) {
+        var main2 = document.getElementById('main') || document.querySelector('main');
+        var anchor = cat;
+        while (anchor.parentElement && anchor.parentElement !== main2 && anchor.parentElement !== document.body && anchor.parentElement.children.length === 1) anchor = anchor.parentElement;
+        var s2 = anchor.closest('section');
+        if (s2 && s2 !== main2 && !s2.querySelector('h1')) anchor = s2;
+        if (anchor.parentNode && !anchor.querySelector('h1')) homeSlider(anchor);
+        hide(cat);
+      }
       var reels = document.querySelectorAll('.reel-offers, .reel-bulk');
       for (var i = 0; i < reels.length; i++) hide(reels[i]);
     }
