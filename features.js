@@ -1030,6 +1030,20 @@
     var n = 0, t = setInterval(function () { run(); if (++n > 40) clearInterval(t); }, 400);
   }
 
+  /* Header category chips -> their own pages */
+  function categoryChipLinks() {
+    var map = { 'peanuts': 'peanuts.html', 'mango pickles': 'mango-pickles.html', 'red chilli': 'red-chilli.html', 'rice': 'rice.html' };
+    function fix() {
+      var links = document.querySelectorAll('#site-header a, #site-footer a, #rb-drawer a');
+      for (var i = 0; i < links.length; i++) {
+        var key = (links[i].textContent || '').trim().toLowerCase();
+        if (map[key]) links[i].setAttribute('href', map[key]);
+      }
+    }
+    fix();
+    var n = 0, t = setInterval(function () { fix(); if (++n > 20) clearInterval(t); }, 400);
+  }
+
   function legalFooterLinks() {
     var wanted = [
       ['terms-and-conditions.html', 'Terms and conditions'],
@@ -1072,6 +1086,7 @@
     welcomeLogin();
     legalFooterLinks();
     siteMenuDrawer();
+    categoryChipLinks();
     checkoutUI();
     hideHomeBanners();
     if (!P) return;
