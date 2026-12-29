@@ -916,41 +916,47 @@
     })();
   }
 
-  /* Home page: remove the category strip (Tees/Shoes/...) and the promo banners (Today's offers / Wholesale) */
+  /* Home page: remove the category strip (Tees/Shoes/...), the promo banners (Today's offers / Wholesale)
+     and the "Shop by Category" collection section */
   function hideHomeBanners() {
-    var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
-    if (!onHome) return;
-    function norm(el) { return (el.textContent || '').replace(/\s+/g, ' ').toUpperCase(); }
-    function smallest(words, root) {
-      var best = null, all = root.querySelectorAll('section, div, ul, nav, article');
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+    function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').toUpperCase(); }
+    // smallest element that contains ALL the given words
+    function common(words) {
+      var all = document.body.querySelectorAll('section, div, ul, nav, article, main');
+      var best = null, bestLen = 1e9;
       for (var i = 0; i < all.length; i++) {
-        var t = norm(all[i]), ok = true;
+        var el = all[i];
+        if (el.closest('header, footer, #site-header, #site-footer, #rb-drawer')) continue;
+        var t = txt(el), ok = true;
         for (var w = 0; w < words.length; w++) { if (t.indexOf(words[w]) === -1) { ok = false; break; } }
-        if (!ok) continue;
-        if (!best || all[i].contains(best) === false && best.contains(all[i])) best = all[i];
+        if (ok && t.length < bestLen) { best = el; bestLen = t.length; }
       }
       return best;
     }
-    function safeHide(el, main) {
-      if (!el || el === main || el === document.body) return;
-      // prefer hiding the whole <section> if it holds nothing else important
+    function hide(el) {
+      if (!el) return;
+      var main = document.getElementById('main') || document.querySelector('main');
+      if (el === document.body || el === main) return;
+      // climb while the parent holds only this block
+      while (el.parentElement && el.parentElement !== main && el.parentElement !== document.body && el.parentElement.children.length === 1) el = el.parentElement;
+      // if inside a <section> that has no hero heading, hide the whole section
       var sec = el.closest('section');
-      var target = el;
-      if (sec && sec !== main && !sec.querySelector('h1, #product-grid, [data-page-hero], .hero-copy')) target = sec;
-      if (target.getAttribute('data-hidden-banner')) return;
-      target.setAttribute('data-hidden-banner', '1');
-      target.style.setProperty('display', 'none', 'important');
+      if (sec && sec !== main && !sec.querySelector('h1')) el = sec;
+      if (el.querySelector('h1') || el.querySelector('#site-header')) return;
+      if (el.getAttribute('data-hidden-banner')) return;
+      el.setAttribute('data-hidden-banner', '1');
+      el.style.setProperty('display', 'none', 'important');
     }
     function run() {
-      var main = document.getElementById('main') || document.querySelector('main');
-      if (!main) return;
-      safeHide(smallest(['TEES', 'SHOES', 'ELECTRONICS'], main), main);
-      safeHide(smallest(["TODAY'S OFFERS", 'WHOLESALE', 'SHOP NOW'], main) || smallest(["TODAY'S OFFERS", 'WHOLESALE'], main), main);
-      var reels = main.querySelectorAll('.reel-offers, .reel-bulk');
-      for (var i = 0; i < reels.length; i++) safeHide(reels[i], main);
+      hide(common(['TEES', 'SHOES', 'ELECTRONICS']));
+      hide(common(["TODAY'S OFFERS", 'WHOLESALE']));
+      hide(common(['SHOP BY CATEGORY']));
+      var reels = document.querySelectorAll('.reel-offers, .reel-bulk');
+      for (var i = 0; i < reels.length; i++) hide(reels[i]);
     }
     run();
-    var n = 0, t = setInterval(function () { run(); if (++n > 20) clearInterval(t); }, 400);
+    var n = 0, t = setInterval(function () { run(); if (++n > 40) clearInterval(t); }, 400);
   }
 
   function legalFooterLinks() {
