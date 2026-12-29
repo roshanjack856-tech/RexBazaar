@@ -993,7 +993,7 @@
       }
       return best;
     }
-    function hide(el) {
+    function hide(el, force) {
       if (!el) return;
       var main = document.getElementById('main') || document.querySelector('main');
       if (el === document.body || el === main) return;
@@ -1001,14 +1001,15 @@
       while (el.parentElement && el.parentElement !== main && el.parentElement !== document.body && el.parentElement.children.length === 1) el = el.parentElement;
       // if inside a <section> that has no hero heading, hide the whole section
       var sec = el.closest('section');
-      if (sec && sec !== main && !sec.querySelector('h1')) el = sec;
-      if (el.querySelector('h1') || el.querySelector('#site-header')) return;
+      if (sec && sec !== main && (force || !sec.querySelector('h1'))) el = sec;
+      if ((!force && el.querySelector('h1')) || el.querySelector('#site-header')) return;
       if (el.getAttribute('data-hidden-banner')) return;
       el.setAttribute('data-hidden-banner', '1');
       el.style.setProperty('display', 'none', 'important');
     }
     function run() {
       hide(common(['TEES', 'SHOES', 'ELECTRONICS']));
+      hide(common(['MASALA', 'CHILLI POWDER', 'ORGANICS', 'MANGO PICKLES', 'PEANUTS']), true);
       hide(common(["TODAY'S OFFERS", 'WHOLESALE']));
       var cat = common(['SHOP BY CATEGORY']);
       if (cat) {
