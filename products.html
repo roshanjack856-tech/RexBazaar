@@ -176,6 +176,12 @@
   function oos(p) { try { return P.productStockStatus(p) === 'out_of_stock'; } catch (e) { return false; } }
   function catName(id) { var c = P.getCategory ? P.getCategory(id) : null; return c ? c.name : ''; }
 
+  // Only these categories are shown; each opens its own page
+  var PAGES = { peanuts: 'peanuts.html', mangopickles: 'mango-pickles.html', redchilli: 'red-chilli.html', rice: 'rice.html' };
+  function key(t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, ''); }
+  function allowedCats() { return (P.categories || []).filter(function (c) { return PAGES[key(c.name)] || PAGES[key(c.id)]; }); }
+  function pageOf(c) { return PAGES[key(c.name)] || PAGES[key(c.id)]; }
+
   function bar() { /* sidebar groups */
     document.querySelectorAll('.pv-grp>button').forEach(function (b) {
       b.addEventListener('click', function () { b.parentNode.classList.toggle('closed'); });
@@ -192,7 +198,7 @@
       opt('checkbox', 'avail', 'in', 'In stock', st.avail.in, inN) +
       opt('checkbox', 'avail', 'out', 'Out of stock', st.avail.out, all.length - inN);
 
-    var cats = P.categories || [];
+    var cats = allowedCats();
     $('pv-catopts').innerHTML = opt('radio', 'cat', 'all', 'All products', st.cat === 'all', all.length) +
       cats.map(function (c) {
         var n = all.filter(function (p) { return p.category === c.id; }).length;
@@ -272,13 +278,19 @@
     $('pv-side').addEventListener('change', function (e) {
       var t = e.target;
       if (t.name === 'avail') { st.avail[t.value] = t.checked; }
-      if (t.name === 'cat') { st.cat = t.value; renderFilters(); }
+      if (t.name === 'cat') {
+        if (t.value === 'all') { st.cat = 'all'; renderFilters(); }
+        else { var cc = allowedCats().filter(function (c) { return c.id === t.value; })[0]; if (cc) { location.href = pageOf(cc); return; } }
+      }
       if (t.name === 'price') { st.price = t.value; }
       render();
     });
     $('pv-cats').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]'); if (!b) return;
-      st.cat = b.getAttribute('data-c'); renderFilters(); render();
+      var cid = b.getAttribute('data-c');
+      if (cid === 'all') { st.cat = 'all'; renderFilters(); render(); return; }
+      var cc = allowedCats().filter(function (c) { return c.id === cid; })[0];
+      if (cc) location.href = pageOf(cc);
     });
     $('pv-q').addEventListener('input', function () { st.q = this.value; render(); });
     $('pv-sort').addEventListener('change', function () { st.sort = this.value; render(); });
@@ -293,6 +305,22 @@
   bar(); bind();
   Promise.resolve(P.load ? P.load() : null).catch(function () {}).then(function () {
     all = (P.getAll() || []).filter(function (p) { return p && p.packs && p.packs.length; });
+    var okIds = {}; allowedCats().forEach(function (c) { okIds[c.id] = 1; });
+    if (Object.keys(okIds).length) all = all.filter(function (p) { return okIds[p.category]; });
+    // Single-category page (peanuts.html, rice.html ...): window.RB_CATEGORY_NAME is set by the page
+    var fixed = window.RB_CATEGORY_NAME;
+    if (fixed) {
+      var want = String(fixed).toLowerCase().replace(/[^a-z]/g, ''), hit = null;
+      (P.categories || []).forEach(function (c) {
+        if (String(c.name).toLowerCase().replace(/[^a-z]/g, '') === want || String(c.id).toLowerCase().replace(/[^a-z]/g, '') === want) hit = c;
+      });
+      if (hit) { st.cat = hit.id; all = all.filter(function (p) { return p.category === hit.id; }); }
+      else { st.q = fixed; $('pv-q').value = fixed; }
+      ['g-cat', 'pv-cats'].forEach(function (id) { var e = $(id); if (e) e.style.display = 'none'; });
+      var t = document.querySelector('.pv-title'); if (t) t.textContent = fixed;
+      var cr = document.querySelector('.pv-crumb'); if (cr) cr.innerHTML = '<a href="index.html">Home</a> / <a href="products.html">Products</a> / ' + esc(fixed);
+      document.title = fixed + ' | RexBazaar';
+    }
     renderFilters(); render();
   });
 })();
