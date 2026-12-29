@@ -1009,6 +1009,8 @@
     }
     function run() {
       hide(common(['TEES', 'SHOES', 'ELECTRONICS']));
+      hide(common(['EXPLORE CATEGORIES', 'VIEW ALL']));
+      hide(common(["TODAY'S OFFERS", 'SHOP ALL OFFERS']));
       hide(common(['MASALA', 'CHILLI POWDER', 'ORGANICS', 'MANGO PICKLES', 'PEANUTS']), true);
       hide(common(["TODAY'S OFFERS", 'WHOLESALE']));
       var cat = common(['SHOP BY CATEGORY']);
