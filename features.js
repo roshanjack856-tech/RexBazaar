@@ -1183,6 +1183,32 @@
     }, true);
   }
 
+  /* footer: new content + new phone number on all pages */
+  function footerFix() {
+    var n = 0;
+    (function run() {
+      var f = document.getElementById('site-footer');
+      if (f && f.textContent.length > 50) {
+        var w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT), t, list = [];
+        while ((t = w.nextNode())) list.push(t);
+        list.forEach(function (t) {
+          var v = t.nodeValue;
+          if (/Peanuts, Mango Pickles, Red Chilli\s*&\s*Rice/i.test(v)) v = "India's marketplace for nighties, fancy items, T-shirts & sneakers.";
+          v = v.replace(/Brit\.?\s*Tuna/gi, 'RexBazaar').replace(/9082844086|\+?91[\s-]?9082844086|90828\s?44086/g, '7603830513');
+          if (v !== t.nodeValue) t.nodeValue = v;
+        });
+        var map = { 'peanuts': ['Nighties', 'products.html?q=nighty'], 'mango pickles': ['Fancy Items', 'products.html?q=fancy'], 'red chilli': ['T-Shirts', 'products.html?q=shirt'], 'rice': ['Sneakers', 'products.html?q=sneaker'] };
+        f.querySelectorAll('a').forEach(function (a) {
+          var k = a.textContent.trim().toLowerCase();
+          if (map[k]) { a.textContent = map[k][0]; a.setAttribute('href', map[k][1]); }
+          var h = a.getAttribute('href') || '';
+          if (/9082844086/.test(h)) a.setAttribute('href', h.replace(/9082844086/g, '7603830513'));
+        });
+      }
+      if (++n < 40) setTimeout(run, 400);
+    })();
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
@@ -1193,6 +1219,7 @@
     siteMenuDrawer();
     categoryChipLinks();
     searchToProducts();
+    footerFix();
     checkoutUI();
     hideHomeBanners();
     heroTiles();
