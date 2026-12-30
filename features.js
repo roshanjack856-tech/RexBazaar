@@ -1209,7 +1209,7 @@
     })();
   }
 
-  /* home background: fancy-item slides instead of food photos */
+  /* home background: dresses + fancy items photo slideshow (local bg-1..6.jpg override remote) */
   function bgFancy() {
     var b = document.body;
     var home = (b && b.getAttribute('data-page') === 'home') || /\/(index\.html)?$/.test(location.pathname);
@@ -1217,58 +1217,45 @@
     var st = document.createElement('style');
     st.textContent = '.bg-slides:not(.rb-bg){display:none!important}' +
       '.rb-bg{position:fixed;inset:0;z-index:-1;background:#1a0f24}' +
-      '.rb-bg .s{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;background-size:cover;background-position:center}' +
+      '.rb-bg .s{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center;background-color:#1a0f24}' +
       '.rb-bg .s.on{opacity:1}' +
-      '.rb-bg .s svg{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(46vw,520px);height:auto;opacity:.5}' +
-      '.rb-bg::after{content:"";position:absolute;inset:0;background:rgba(10,8,16,.45)}';
+      '.rb-bg::after{content:"";position:absolute;inset:0;background:rgba(10,8,16,.55)}';
     document.head.appendChild(st);
-    var ring = function (c1, c2) { return '<svg viewBox="0 0 220 240" aria-hidden="true"><circle cx="82" cy="130" r="62" fill="none" stroke="' + c1 + '" stroke-width="12"/><circle cx="82" cy="130" r="62" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/><circle cx="132" cy="142" r="52" fill="none" stroke="' + c2 + '" stroke-width="12"/><circle cx="132" cy="142" r="52" fill="none" stroke="#ffe1f4" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M96 20l14 22-14 14-14-14z" fill="' + c1 + '"/><path d="M168 38l10 16-10 10-10-10z" fill="' + c2 + '"/></svg>'; };
     var slides = [
-      { g: 'linear-gradient(135deg,#8a4fc4,#2a0f4a)', a: ring('#ffd66b', '#f08ad0'), p: 'bg-fancy-1.jpg' },
-      { g: 'linear-gradient(135deg,#e0518a,#5a0f33)', a: ring('#ffe08a', '#c9a0ff'), p: 'bg-fancy-2.jpg' },
-      { g: 'linear-gradient(135deg,#1f6f78,#0b2a33)', a: ring('#ffd66b', '#7fe3d6'), p: 'bg-fancy-3.jpg' },
-      { g: 'linear-gradient(135deg,#c2410c,#3b1206)', a: ring('#fde68a', '#fb923c'), p: 'bg-fancy-4.jpg' },
-      { g: 'linear-gradient(135deg,#1d4ed8,#0b1f4d)', a: ring('#fde68a', '#93c5fd'), p: 'bg-fancy-5.jpg' }
+      { l: 'bg-1.jpg', r: 'https://images.unsplash.com/photo-1550951195-2cbd9ca5e0d5?auto=format&fit=crop&w=1600&q=70' },
+      { l: 'bg-2.jpg', r: 'https://images.unsplash.com/photo-1586878340506-af074f2ee999?auto=format&fit=crop&w=1600&q=70' },
+      { l: 'bg-3.jpg', r: 'https://images.unsplash.com/photo-1756027843099-9aa45b538762?auto=format&fit=crop&w=1600&q=70' },
+      { l: 'bg-4.jpg', r: 'https://images.unsplash.com/photo-1762342345465-d021b8491309?auto=format&fit=crop&w=1600&q=70' },
+      { l: 'bg-5.jpg', r: 'https://images.unsplash.com/photo-1749928439074-be9238bf1bee?auto=format&fit=crop&w=1600&q=70' },
+      { l: 'bg-6.jpg', r: 'https://images.unsplash.com/photo-1640183297213-863406155597?auto=format&fit=crop&w=1600&q=70' }
     ];
     var box = document.createElement('div'); box.className = 'bg-slides rb-bg'; box.setAttribute('aria-hidden', 'true');
-    slides.forEach(function (x, i) {
-      var d = document.createElement('div'); d.className = 's' + (i === 0 ? ' on' : ''); d.style.backgroundImage = x.g; d.innerHTML = x.a;
-      box.appendChild(d);
-      var im = new Image();
-      im.onload = function () { d.setAttribute('data-photo', '1'); d.style.backgroundImage = 'url(' + x.p + ')'; var v = d.querySelector('svg'); if (v) v.style.display = 'none'; };
-      im.src = x.p;
+    var els = [];
+    slides.forEach(function (x) {
+      var d = document.createElement('div'); d.className = 's'; box.appendChild(d);
+      var try1 = new Image();
+      try1.onload = function () { d.style.backgroundImage = 'url(' + x.l + ')'; d.setAttribute('data-ok', '1'); };
+      try1.onerror = function () {
+        var m = new Image();
+        m.onload = function () { d.style.backgroundImage = 'url(' + x.r + ')'; d.setAttribute('data-ok', '1'); };
+        m.src = x.r;
+      };
+      try1.src = x.l;
+      els.push(d);
     });
     b.insertBefore(box, b.firstChild);
-    /* no uploads needed: use the site's own product photos (fancy items first) */
-    (function useProducts() {
-      var P = window.BTProducts, tries = 0;
-      if (!P || !P.getAll) return;
-      var go = function () {
-        var all = (P.getAll() || []).slice();
-        if (!all.length) { if (++tries < 20) setTimeout(go, 500); return; }
-        var rank = function (p) { return /fancy|bangle|jewel|nighty|night/i.test((p.name || '') + ' ' + (p.category || '')) ? 0 : 1; };
-        all.sort(function (a, b) { return rank(a) - rank(b); });
-        var urls = [], seen = {};
-        all.forEach(function (p) { var u = P.imageFor ? P.imageFor(p) : p.image; if (u && !seen[u]) { seen[u] = 1; urls.push(u); } });
-        var ok = [], pending = urls.length;
-        var done = function () {
-          if (--pending > 0) return;
-          var els2 = box.querySelectorAll('.s');
-          for (var i = 0; i < els2.length && i < ok.length; i++) {
-            if (els2[i].getAttribute('data-photo')) continue;
-            els2[i].style.backgroundImage = 'url(' + ok[i] + ')';
-            els2[i].style.backgroundSize = 'contain'; els2[i].style.backgroundRepeat = 'no-repeat';
-            els2[i].style.backgroundColor = '#14101c';
-            var v = els2[i].querySelector('svg'); if (v) v.style.display = 'none';
-          }
-        };
-        urls.slice(0, 12).forEach(function (u) { var m = new Image(); m.onload = function () { if (ok.length < 5) ok.push(u); done(); }; m.onerror = done; m.src = u; });
-        pending = Math.min(urls.length, 12);
-      };
-      if (P.load) { try { var r = P.load(); if (r && r.then) r.then(go, go); else go(); } catch (e) { go(); } } else go();
-    })();
-    var k = 0, els = box.querySelectorAll('.s');
-    setInterval(function () { els[k].classList.remove('on'); k = (k + 1) % els.length; els[k].classList.add('on'); }, 3500);
+    var k = -1;
+    function next() {
+      for (var j = 1; j <= els.length; j++) {
+        var n = (k + j) % els.length;
+        if (els[n].getAttribute('data-ok')) {
+          if (k >= 0) els[k].classList.remove('on');
+          k = n; els[k].classList.add('on'); return;
+        }
+      }
+    }
+    setTimeout(next, 300);
+    setInterval(next, 3500);
   }
 
   function start() {
