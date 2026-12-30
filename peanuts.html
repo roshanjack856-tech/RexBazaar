@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peanuts | RexBazaar</title>
+  <title>Products | RexBazaar</title>
   <meta name="description" content="Browse RexBazaar products by category, price and availability.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,7 +119,7 @@
 
       <section class="pv-main">
         <p class="pv-crumb"><a href="index.html">Home</a> / Products</p>
-        <h1 class="pv-title">Peanuts</h1>
+        <h1 class="pv-title">Products</h1>
 
         <div class="pv-top">
           <button class="pv-fbtn" id="pv-fbtn" type="button">Filters</button>
@@ -153,7 +153,6 @@
 <script src="products.js"></script>
 <script src="cart.js"></script>
 <script src="wishlist.js"></script>
-<script>window.RB_CATEGORY_NAME = 'Peanuts';</script>
 <script src="script.js"></script>
 
 <script>
@@ -180,7 +179,7 @@
   // Only these categories are shown; each opens its own page
   var PAGES = { peanuts: 'peanuts.html', mangopickles: 'mango-pickles.html', redchilli: 'red-chilli.html', rice: 'rice.html' };
   function key(t) { return String(t || '').toLowerCase().replace(/[^a-z]/g, ''); }
-  function allowedCats() { return (P.categories || []).filter(function (c) { return PAGES[key(c.name)] || PAGES[key(c.id)]; }); }
+  function allowedCats() { return P.categories || []; }
   function pageOf(c) { return PAGES[key(c.name)] || PAGES[key(c.id)]; }
 
   function bar() { /* sidebar groups */
@@ -279,19 +278,13 @@
     $('pv-side').addEventListener('change', function (e) {
       var t = e.target;
       if (t.name === 'avail') { st.avail[t.value] = t.checked; }
-      if (t.name === 'cat') {
-        if (t.value === 'all') { st.cat = 'all'; renderFilters(); }
-        else { var cc = allowedCats().filter(function (c) { return c.id === t.value; })[0]; if (cc) { location.href = pageOf(cc); return; } }
-      }
+      if (t.name === 'cat') { st.cat = t.value; renderFilters(); }
       if (t.name === 'price') { st.price = t.value; }
       render();
     });
     $('pv-cats').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]'); if (!b) return;
-      var cid = b.getAttribute('data-c');
-      if (cid === 'all') { st.cat = 'all'; renderFilters(); render(); return; }
-      var cc = allowedCats().filter(function (c) { return c.id === cid; })[0];
-      if (cc) location.href = pageOf(cc);
+      st.cat = b.getAttribute('data-c'); renderFilters(); render();
     });
     $('pv-q').addEventListener('input', function () { st.q = this.value; render(); });
     $('pv-sort').addEventListener('change', function () { st.sort = this.value; render(); });
@@ -306,8 +299,6 @@
   bar(); bind();
   Promise.resolve(P.load ? P.load() : null).catch(function () {}).then(function () {
     all = (P.getAll() || []).filter(function (p) { return p && p.packs && p.packs.length; });
-    var okIds = {}; allowedCats().forEach(function (c) { okIds[c.id] = 1; });
-    if (Object.keys(okIds).length) all = all.filter(function (p) { return okIds[p.category]; });
     // Single-category page (peanuts.html, rice.html ...): window.RB_CATEGORY_NAME is set by the page
     var fixed = window.RB_CATEGORY_NAME;
     if (fixed) {
