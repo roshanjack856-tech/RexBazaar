@@ -1226,7 +1226,9 @@
     var slides = [
       { g: 'linear-gradient(135deg,#8a4fc4,#2a0f4a)', a: ring('#ffd66b', '#f08ad0'), p: 'bg-fancy-1.jpg' },
       { g: 'linear-gradient(135deg,#e0518a,#5a0f33)', a: ring('#ffe08a', '#c9a0ff'), p: 'bg-fancy-2.jpg' },
-      { g: 'linear-gradient(135deg,#1f6f78,#0b2a33)', a: ring('#ffd66b', '#7fe3d6'), p: 'bg-fancy-3.jpg' }
+      { g: 'linear-gradient(135deg,#1f6f78,#0b2a33)', a: ring('#ffd66b', '#7fe3d6'), p: 'bg-fancy-3.jpg' },
+      { g: 'linear-gradient(135deg,#c2410c,#3b1206)', a: ring('#fde68a', '#fb923c'), p: 'bg-fancy-4.jpg' },
+      { g: 'linear-gradient(135deg,#1d4ed8,#0b1f4d)', a: ring('#fde68a', '#93c5fd'), p: 'bg-fancy-5.jpg' }
     ];
     var box = document.createElement('div'); box.className = 'bg-slides rb-bg'; box.setAttribute('aria-hidden', 'true');
     slides.forEach(function (x, i) {
@@ -1238,7 +1240,7 @@
     });
     b.insertBefore(box, b.firstChild);
     var k = 0, els = box.querySelectorAll('.s');
-    setInterval(function () { els[k].classList.remove('on'); k = (k + 1) % els.length; els[k].classList.add('on'); }, 4500);
+    setInterval(function () { els[k].classList.remove('on'); k = (k + 1) % els.length; els[k].classList.add('on'); }, 3500);
   }
 
   function start() {
