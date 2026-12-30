@@ -1098,7 +1098,17 @@
       }
       return true;
     }
-    var n = 0, t = setInterval(function () { if (run() || ++n > 40) clearInterval(t); }, 400);
+    // poll quickly so the old tiles are replaced as early as possible
+    var n = 0, t = setInterval(function () {
+      if (run()) { clearInterval(t); return; }
+      if (++n > 100) {
+        clearInterval(t);
+        // could not find the tiles: make sure nothing stays hidden by the early-hide CSS in style.css
+        var rs = document.createElement('style');
+        rs.textContent = '#main a[href*="category=peanut"],#main a[href*="category=mango"],#main a[href*="category=red"],#main a[href*="category=rice"]{visibility:visible!important}';
+        document.head.appendChild(rs);
+      }
+    }, 100);
   }
 
   function legalFooterLinks() {
