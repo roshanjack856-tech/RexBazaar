@@ -1044,6 +1044,63 @@
     var n = 0, t = setInterval(function () { fix(); if (++n > 20) clearInterval(t); }, 400);
   }
 
+  /* Home hero: replace the 4 category tiles (Peanuts / Mango Pickles / Red Chilli / Rice) with new items.
+     Edit the names, links and colours in TILES below. Optional photos: hero-nighties.jpg, hero-fancy.jpg, hero-kitchen.jpg, hero-daily.jpg */
+  function heroTiles() {
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+    var TILES = [
+      { name: 'Nighties', href: 'products.html?q=nighty', photo: 'hero-nighties.jpg', bg: 'linear-gradient(145deg,#e0518a,#8e1a4a)',
+        art: '<svg viewBox="0 0 200 260"><path d="M70 10q30 16 60 0l8 40q-6 14-6 30l22 150q-56 28-112 0L64 80q0-16-6-30z" fill="#fff4f8" stroke="#f3b6cc" stroke-width="4"/><path d="M62 160q38 22 76 0M56 200q44 24 88 0" fill="none" stroke="#e98fb0" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/></svg>' },
+      { name: 'Fancy Items', href: 'products.html?q=fancy', photo: 'hero-fancy.jpg', bg: 'linear-gradient(145deg,#8a4fc4,#3d1a6b)',
+        art: '<svg viewBox="0 0 220 240"><circle cx="82" cy="130" r="62" fill="none" stroke="#ffd66b" stroke-width="14"/><circle cx="132" cy="142" r="52" fill="none" stroke="#f08ad0" stroke-width="14"/><path d="M96 20l14 22-14 14-14-14z" fill="#ffd66b"/></svg>' },
+      { name: 'T-Shirts', href: 'products.html?q=shirt', photo: 'hero-tshirts.jpg', remote: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=75', bg: 'linear-gradient(145deg,#3b6fd1,#14306b)',
+        art: '<svg viewBox="0 0 200 200"><path d="M70 28l-48 26 18 36 22-10v96h76V80l22 10 18-36-48-26q-10 14-30 14t-30-14z" fill="#fff" stroke="#c7d6f5" stroke-width="5" stroke-linejoin="round"/></svg>' },
+      { name: 'Sneakers', href: 'products.html?q=sneaker', photo: 'hero-sneakers.jpg', remote: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75', bg: 'linear-gradient(145deg,#d8433a,#6e120d)',
+        art: '<svg viewBox="0 0 220 150"><path d="M10 100q0-10 10-12l40-10q16-4 22-20l8-18 30 18q16 10 36 14l36 8q14 4 14 18v14H10z" fill="#fff" stroke="#f5c6c2" stroke-width="5" stroke-linejoin="round"/><path d="M10 118h206" stroke="#f5c6c2" stroke-width="10" stroke-linecap="round"/><path d="M96 50l18 12M110 40l18 12" stroke="#f5c6c2" stroke-width="5" stroke-linecap="round"/></svg>' }
+    ];
+    if (!document.getElementById('rb-tile-style')) {
+      var st = document.createElement('style'); st.id = 'rb-tile-style';
+      st.textContent = 'a.rb-tile{position:relative!important;background-size:cover!important;background-position:center!important;overflow:hidden;display:block;text-decoration:none}' +
+        'a.rb-tile .rbt-art{position:absolute;inset:12px 0 40px 0;display:grid;place-items:center}' +
+        'a.rb-tile .rbt-art svg{height:100%;width:auto;max-width:70%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}' +
+        'a.rb-tile .rbt-label{z-index:2;position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:800;font-size:1.15rem;text-shadow:0 2px 8px rgba(0,0,0,.45)}' +
+        'a.rb-tile:after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,rgba(0,0,0,.45),transparent);pointer-events:none}';
+      document.head.appendChild(st);
+    }
+    var names = ['peanuts', 'mango pickles', 'red chilli', 'rice'];
+    function visible(el) { return el.offsetWidth > 0 && el.offsetHeight > 0; }
+    function run() {
+      var main = document.getElementById('main') || document.querySelector('main') || document.body;
+      var as = main.querySelectorAll('a'), tiles = [];
+      for (var i = 0; i < as.length; i++) {
+        var a = as[i];
+        if (a.closest('#site-header, #site-footer, #rb-drawer, #rb-hs') || a.classList.contains('rb-tile') || !visible(a)) continue;
+        var t = (a.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        if (names.indexOf(t) !== -1 && a.offsetWidth > 120 && a.offsetHeight > 70) tiles.push(a);
+      }
+      if (tiles.length < 4) return false;
+      for (var k = 0; k < 4; k++) {
+        var d = TILES[k], a2 = tiles[k];
+        a2.classList.add('rb-tile');
+        a2.setAttribute('href', d.href);
+        a2.style.setProperty('background-image', d.bg, 'important');
+        a2.innerHTML = '<span class="rbt-art">' + d.art + '</span><span class="rbt-label">' + d.name + '</span>';
+        (function (el, ph, rm) {
+          function use(src) { el.style.setProperty('background-image', 'url(' + src + ')', 'important'); var ar = el.querySelector('.rbt-art'); if (ar) ar.style.display = 'none'; }
+          var im = new Image();
+          im.onload = function () { use(ph); };
+          im.onerror = function () {
+            if (!rm) return;
+            var i2 = new Image(); i2.onload = function () { use(rm); }; i2.src = rm;
+          };
+          im.src = ph;
+        })(a2, d.photo, d.remote);
+      }
+      return true;
+    }
+    var n = 0, t = setInterval(function () { if (run() || ++n > 40) clearInterval(t); }, 400);
+  }
+
   function legalFooterLinks() {
     var wanted = [
       ['terms-and-conditions.html', 'Terms and conditions'],
@@ -1089,6 +1146,7 @@
     categoryChipLinks();
     checkoutUI();
     hideHomeBanners();
+    heroTiles();
     if (!P) return;
 
     loadProducts().then(function (all) {
