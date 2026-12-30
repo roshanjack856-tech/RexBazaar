@@ -1020,7 +1020,7 @@
         while (anchor.parentElement && anchor.parentElement !== main2 && anchor.parentElement !== document.body && anchor.parentElement.children.length === 1) anchor = anchor.parentElement;
         var s2 = anchor.closest('section');
         if (s2 && s2 !== main2 && !s2.querySelector('h1')) anchor = s2;
-        if (anchor.parentNode && !anchor.querySelector('h1')) homeSlider(anchor);
+        var old = document.getElementById('rb-hs'); if (old) old.remove();
         hide(cat);
       }
       var reels = document.querySelectorAll('.reel-offers, .reel-bulk');
