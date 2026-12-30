@@ -1169,8 +1169,9 @@
     setTimeout(function () { obs.disconnect(); }, 15000);
   }
 
-  /* header + drawer search -> products.html?q= */
+  /* header + drawer search: stay on Products page when searching there; Shop/other pages keep default (shop.html) */
   function searchToProducts() {
+    if (!/products\.html|\/products\/?$/.test(location.pathname)) return;
     document.addEventListener('submit', function (e) {
       var f = e.target;
       if (!f || !f.matches || !f.matches('.search-pill, .drawer-search, #site-header form[role="search"]')) return;
