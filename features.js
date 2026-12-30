@@ -1235,10 +1235,38 @@
       var d = document.createElement('div'); d.className = 's' + (i === 0 ? ' on' : ''); d.style.backgroundImage = x.g; d.innerHTML = x.a;
       box.appendChild(d);
       var im = new Image();
-      im.onload = function () { d.style.backgroundImage = 'url(' + x.p + ')'; var v = d.querySelector('svg'); if (v) v.style.display = 'none'; };
+      im.onload = function () { d.setAttribute('data-photo', '1'); d.style.backgroundImage = 'url(' + x.p + ')'; var v = d.querySelector('svg'); if (v) v.style.display = 'none'; };
       im.src = x.p;
     });
     b.insertBefore(box, b.firstChild);
+    /* no uploads needed: use the site's own product photos (fancy items first) */
+    (function useProducts() {
+      var P = window.BTProducts, tries = 0;
+      if (!P || !P.getAll) return;
+      var go = function () {
+        var all = (P.getAll() || []).slice();
+        if (!all.length) { if (++tries < 20) setTimeout(go, 500); return; }
+        var rank = function (p) { return /fancy|bangle|jewel|nighty|night/i.test((p.name || '') + ' ' + (p.category || '')) ? 0 : 1; };
+        all.sort(function (a, b) { return rank(a) - rank(b); });
+        var urls = [], seen = {};
+        all.forEach(function (p) { var u = P.imageFor ? P.imageFor(p) : p.image; if (u && !seen[u]) { seen[u] = 1; urls.push(u); } });
+        var ok = [], pending = urls.length;
+        var done = function () {
+          if (--pending > 0) return;
+          var els2 = box.querySelectorAll('.s');
+          for (var i = 0; i < els2.length && i < ok.length; i++) {
+            if (els2[i].getAttribute('data-photo')) continue;
+            els2[i].style.backgroundImage = 'url(' + ok[i] + ')';
+            els2[i].style.backgroundSize = 'contain'; els2[i].style.backgroundRepeat = 'no-repeat';
+            els2[i].style.backgroundColor = '#14101c';
+            var v = els2[i].querySelector('svg'); if (v) v.style.display = 'none';
+          }
+        };
+        urls.slice(0, 12).forEach(function (u) { var m = new Image(); m.onload = function () { if (ok.length < 5) ok.push(u); done(); }; m.onerror = done; m.src = u; });
+        pending = Math.min(urls.length, 12);
+      };
+      if (P.load) { try { var r = P.load(); if (r && r.then) r.then(go, go); else go(); } catch (e) { go(); } } else go();
+    })();
     var k = 0, els = box.querySelectorAll('.s');
     setInterval(function () { els[k].classList.remove('on'); k = (k + 1) % els.length; els[k].classList.add('on'); }, 3500);
   }
