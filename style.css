@@ -6089,3 +6089,19 @@ html.perf-lite .sc-prod {
   .logo .gg-tag{font-size:.4rem;letter-spacing:.22em}
   .logo .gg-tag i{width:10px}
 }
+
+
+/* ==========================================================
+   EARLY-HIDE RULES (prevent flash of old design on load)
+   ========================================================== */
+
+/* Home hero: hide old category tiles until they are replaced */
+#main a[href*="category=peanut"],
+#main a[href*="category=mango"],
+#main a[href*="category=red"],
+#main a[href*="category=rice"]{visibility:hidden}
+
+/* Hide page until theme files are loaded (prevents the unstyled flash) */
+html:not(.rb-ready) body{opacity:0;animation:rbshow .2s ease 3s forwards}
+html.rb-ready body{opacity:1;transition:opacity .25s}
+@keyframes rbshow{to{opacity:1}}
