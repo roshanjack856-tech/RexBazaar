@@ -1169,6 +1169,19 @@
     setTimeout(function () { obs.disconnect(); }, 15000);
   }
 
+  /* header + drawer search -> products.html?q= */
+  function searchToProducts() {
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (!f || !f.matches || !f.matches('.search-pill, .drawer-search, #site-header form[role="search"]')) return;
+      var i = f.querySelector('input[name="q"]');
+      var q = i ? i.value.trim() : '';
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      location.href = 'products.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    }, true);
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
@@ -1178,6 +1191,7 @@
     legalFooterLinks();
     siteMenuDrawer();
     categoryChipLinks();
+    searchToProducts();
     checkoutUI();
     hideHomeBanners();
     heroTiles();
