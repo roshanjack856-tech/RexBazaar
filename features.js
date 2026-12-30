@@ -1100,15 +1100,38 @@
     }
     // poll quickly so the old tiles are replaced as early as possible
     var n = 0, t = setInterval(function () {
-      if (run()) { clearInterval(t); return; }
+      if (run()) { window.__rbTilesDone = true; clearInterval(t); return; }
       if (++n > 100) {
-        clearInterval(t);
+        clearInterval(t); window.__rbTilesDone = true;
         // could not find the tiles: make sure nothing stays hidden by the early-hide CSS in style.css
         var rs = document.createElement('style');
         rs.textContent = '#main a[href*="category=peanut"],#main a[href*="category=mango"],#main a[href*="category=red"],#main a[href*="category=rice"]{visibility:visible!important}';
         document.head.appendChild(rs);
       }
     }, 100);
+  }
+
+  /* Avoid the "unstyled flash": style.css hides the page until the theme files are loaded (see snippet in style.css) */
+  function revealPage() {
+    var root = document.documentElement, t0 = Date.now(), done = false;
+    function sheetsReady() {
+      var need = ['market-ui.css', 'features.css'];
+      for (var i = 0; i < need.length; i++) {
+        var l = document.querySelector('link[href*="' + need[i] + '"]');
+        if (l && !l.sheet) return false;      // present but still loading
+      }
+      return true;
+    }
+    function reveal() {
+      if (done) return; done = true;
+      root.classList.add('rb-ready');
+    }
+    (function wait() {
+      var onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+      var tilesOk = !onHome || window.__rbTilesDone || Date.now() - t0 > 1800;
+      if ((sheetsReady() && tilesOk) || Date.now() - t0 > 2600) { reveal(); return; }
+      setTimeout(wait, 60);
+    })();
   }
 
   function legalFooterLinks() {
@@ -1150,6 +1173,7 @@
     lockPageZoom();
     setupZoomPhotos();
     setupTop();
+    revealPage();
     welcomeLogin();
     legalFooterLinks();
     siteMenuDrawer();
