@@ -1258,6 +1258,91 @@
     setInterval(next, 3500);
   }
 
+  /* ---------- Product highlights + size (product details page) ---------- */
+  var HL_CACHE = {};
+  function productHighlights() {
+    if (document.body.getAttribute('data-page') !== 'product-details') return;
+    var host = document.getElementById('product-detail');
+    if (!host) return;
+    var anchor = host.querySelector('.product-detail-description') ||
+                 host.querySelector('.product-highlights');
+    if (!anchor) return;
+    if (document.getElementById('rb-hl')) return;
+
+    var qs = new URLSearchParams(location.search);
+    var id = qs.get('id');
+    if (!id && qs.get('slug') && window.BTProducts && BTProducts.getBySlug) {
+      var bp = BTProducts.getBySlug(qs.get('slug'));
+      if (bp) id = bp.id;
+    }
+    if (!id || !window.supabaseClient) return;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function render(list) {
+      if (document.getElementById('rb-hl')) return;
+      var a = host.querySelector('.product-detail-description') ||
+              host.querySelector('.product-highlights');
+      if (!a || !list || !list.length) return;
+
+      var sizeItem = null, rest = [];
+      list.forEach(function (it) {
+        if (!it || !it.label || !it.value) return;
+        if (!sizeItem && /^size$/i.test(String(it.label).trim())) sizeItem = it;
+        else rest.push(it);
+      });
+
+      if (!document.getElementById('rb-hl-css')) {
+        var st = document.createElement('style');
+        st.id = 'rb-hl-css';
+        st.textContent =
+          '#rb-hl{margin:22px 0;padding:20px;border-radius:18px;border:1px solid rgba(127,127,127,.28);background:rgba(127,127,127,.07)}' +
+          '#rb-hl h2{margin:0 0 14px;font-size:1.15rem;letter-spacing:.2px}' +
+          '.rb-size{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(127,127,127,.25)}' +
+          '.rb-size-t{font-size:.82rem;opacity:.7;margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px}' +
+          '.rb-chips{display:flex;flex-wrap:wrap;gap:8px}' +
+          '.rb-chip{min-width:46px;text-align:center;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;font-weight:700;font-size:.92rem;line-height:1}' +
+          '.rb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}' +
+          '.rb-row{padding:12px 0;border-bottom:1px solid rgba(127,127,127,.22)}' +
+          '.rb-row small{display:block;font-size:.8rem;opacity:.65;margin-bottom:3px}' +
+          '.rb-row b{display:block;font-size:.97rem;font-weight:600;word-break:break-word}' +
+          '@media(max-width:560px){#rb-hl{padding:16px}.rb-grid{grid-template-columns:1fr 1fr;gap:0 16px}}';
+        document.head.appendChild(st);
+      }
+
+      var html = '<h2>Size &amp; specifications</h2>';
+      if (sizeItem) {
+        var sizes = String(sizeItem.value).split(/[,/|]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        html += '<div class="rb-size"><div class="rb-size-t">Size</div><div class="rb-chips">' +
+          sizes.map(function (s) { return '<span class="rb-chip">' + esc(s) + '</span>'; }).join('') +
+          '</div></div>';
+      }
+      if (rest.length) {
+        html += '<div class="rb-grid">' + rest.map(function (it) {
+          return '<div class="rb-row"><small>' + esc(it.label) + '</small><b>' + esc(it.value) + '</b></div>';
+        }).join('') + '</div>';
+      }
+      var box = document.createElement('section');
+      box.id = 'rb-hl';
+      box.innerHTML = html;
+      a.parentNode.insertBefore(box, a);
+    }
+
+    if (HL_CACHE[id] !== undefined) { render(HL_CACHE[id]); return; }
+    HL_CACHE[id] = [];
+    window.supabaseClient.from('products').select('highlights').eq('id', id).maybeSingle()
+      .then(function (r) {
+        var list = (r && r.data && Array.isArray(r.data.highlights)) ? r.data.highlights : [];
+        HL_CACHE[id] = list;
+        render(list);
+      })
+      .catch(function () {});
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
@@ -1273,6 +1358,7 @@
     checkoutUI();
     hideHomeBanners();
     heroTiles();
+    productHighlights();
     if (!P) return;
 
     loadProducts().then(function (all) {
@@ -1291,6 +1377,7 @@
           pending = false;
           decorateCards();
           setupDetails();
+          productHighlights();
         });
       }).observe(document.body, { childList: true, subtree: true });
     }
