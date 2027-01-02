@@ -1451,6 +1451,15 @@
       .catch(function () {});
   }
 
+  /* ---------- Hide all WhatsApp order / chat buttons on every page ---------- */
+  function hideProductWhatsapp() {
+    if (document.getElementById('rb-nowa')) return;
+    var st = document.createElement('style');
+    st.id = 'rb-nowa';
+    st.textContent = '#pd-whatsapp,.product-detail-whatsapp,.btn-whatsapp,.drawer-wa,.wa-float,a[data-whatsapp],a[href*="wa.me"].btn,a[href*="api.whatsapp.com"].btn{display:none!important}';
+    document.head.appendChild(st);
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
@@ -1466,6 +1475,7 @@
     checkoutUI();
     hideHomeBanners();
     heroTiles();
+    hideProductWhatsapp();
     productHighlights();
     productColors();
     if (!P) return;
