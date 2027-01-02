@@ -1503,11 +1503,8 @@
           'body[data-page="product-details"] .product-detail-grid{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;gap:44px!important;align-items:start!important}' +
           'body[data-page="product-details"] .product-detail-content{position:sticky;top:var(--rb-top,96px);max-height:calc(100vh - var(--rb-top,96px) - 20px);overflow-y:auto;scrollbar-width:none;padding-right:4px}' +
           'body[data-page="product-details"] .product-detail-content::-webkit-scrollbar{display:none}' +
-          'body[data-page="product-details"] .product-detail-thumbnails{display:none!important}' +
-          '#rb-stack{display:grid;gap:12px;margin-top:12px}' +
-          '#rb-stack img{width:100%;display:block;border-radius:12px;object-fit:cover}' +
         '}' +
-        '@media(max-width:899px){#rb-stack{display:none}#rb-bar{bottom:0;left:0;transform:translate(0,140%);width:100%;border-radius:12px 12px 0 0}#rb-bar.on{transform:translate(0,0)}}';
+        '@media(max-width:899px){#rb-bar{bottom:0;left:0;transform:translate(0,140%);width:100%;border-radius:12px 12px 0 0}#rb-bar.on{transform:translate(0,0)}}';
       document.head.appendChild(st);
     }
 
@@ -1524,27 +1521,6 @@
       }
       document.documentElement.style.setProperty('--rb-top', (bottom ? Math.round(bottom) + 16 : 96) + 'px');
     })();
-
-    /* stacked photo gallery (desktop) */
-    var media = host.querySelector('.product-detail-media');
-    if (media && !document.getElementById('rb-stack')) {
-      var main = document.getElementById('pd-image');
-      var ths = media.querySelectorAll('.product-detail-thumbnail img');
-      if (ths.length > 1) {
-        var stack = document.createElement('div');
-        stack.id = 'rb-stack';
-        var mainSrc = main ? (main.getAttribute('src') || '') : '';
-        for (var i = 0; i < ths.length; i++) {
-          var src = ths[i].getAttribute('src');
-          if (!src || (i === 0 && src === mainSrc)) continue;
-          var im = document.createElement('img');
-          im.src = src; im.alt = ''; im.loading = 'lazy';
-          stack.appendChild(im);
-        }
-        var mi = media.querySelector('.product-detail-main-image');
-        if (stack.children.length && mi) mi.parentNode.insertBefore(stack, mi.nextSibling);
-      }
-    }
 
     /* accordions */
     function mk(title, open) {
