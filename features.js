@@ -1501,8 +1501,7 @@
         '.rb-rel-h{justify-content:center!important;text-align:center}.rb-rel-h .btn{display:none!important}.rb-rel-h .section-title{text-align:center;width:100%}' +
         '@media(min-width:900px){' +
           'body[data-page="product-details"] .product-detail-grid{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;gap:44px!important;align-items:start!important}' +
-          'body[data-page="product-details"] .product-detail-content{position:sticky;top:var(--rb-top,96px);max-height:calc(100vh - var(--rb-top,96px) - 20px);overflow-y:auto;scrollbar-width:none;padding-right:4px}' +
-          'body[data-page="product-details"] .product-detail-content::-webkit-scrollbar{display:none}' +
+          'body[data-page="product-details"] .product-detail-media{position:sticky;top:var(--rb-top,96px);align-self:start}' +
         '}' +
         '@media(max-width:899px){#rb-bar{bottom:0;left:0;transform:translate(0,140%);width:100%;border-radius:12px 12px 0 0}#rb-bar.on{transform:translate(0,0)}}';
       document.head.appendChild(st);
