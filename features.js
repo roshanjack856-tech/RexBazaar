@@ -1343,6 +1343,114 @@
       .catch(function () {});
   }
 
+  /* ---------- Colour options (product details page) ---------- */
+  var COL_CACHE = {}, COL_SEL = {};
+  function productColors() {
+    if (document.body.getAttribute('data-page') !== 'product-details') return;
+    var host = document.getElementById('product-detail');
+    if (!host || document.getElementById('rb-colors')) return;
+    var anchor = host.querySelector('.product-detail-actions') ||
+                 host.querySelector('.product-detail-total') ||
+                 host.querySelector('.product-detail-price');
+    if (!anchor) return;
+
+    var qs = new URLSearchParams(location.search);
+    var id = qs.get('id');
+    if (!id && qs.get('slug') && window.BTProducts && BTProducts.getBySlug) {
+      var bp = BTProducts.getBySlug(qs.get('slug'));
+      if (bp) id = bp.id;
+    }
+    if (!id || !window.supabaseClient) return;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function pick(c, box) {
+      COL_SEL[id] = c.name;
+      box.querySelector('.rb-col-name').textContent = c.name;
+      box.querySelectorAll('.rb-sw').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-name') === c.name);
+      });
+      var img = document.getElementById('pd-image');
+      if (img && c.image_url) { img.removeAttribute('srcset'); img.src = c.image_url; }
+      var wa = document.getElementById('pd-whatsapp');
+      if (wa && wa.href) {
+        try {
+          var u = new URL(wa.href), t = u.searchParams.get('text') || '';
+          t = t.replace(/\s*\|?\s*Colou?r: .*$/, '') + ' | Color: ' + c.name;
+          u.searchParams.set('text', t);
+          wa.href = u.toString();
+        } catch (e) {}
+      }
+      window.RB_SELECTED_COLOR = c.name;
+    }
+
+    function render(list) {
+      if (document.getElementById('rb-colors') || !list || !list.length) return;
+      var a = host.querySelector('.product-detail-actions') ||
+              host.querySelector('.product-detail-total') ||
+              host.querySelector('.product-detail-price');
+      if (!a) return;
+
+      if (!document.getElementById('rb-col-css')) {
+        var st = document.createElement('style');
+        st.id = 'rb-col-css';
+        st.textContent =
+          '#rb-colors{margin:16px 0}' +
+          '#rb-colors .rb-col-h{font-size:.95rem;margin-bottom:10px}' +
+          '#rb-colors .rb-col-h b{font-weight:700}' +
+          '.rb-sws{display:flex;flex-wrap:wrap;gap:10px}' +
+          '.rb-sw{width:64px;padding:3px;border-radius:12px;border:1.5px solid rgba(127,127,127,.4);background:transparent;cursor:pointer;color:inherit;font:inherit;transition:transform .15s,border-color .15s}' +
+          '.rb-sw:hover{transform:translateY(-2px)}' +
+          '.rb-sw.on{border-color:currentColor;box-shadow:0 0 0 2px currentColor}' +
+          '.rb-sw img{display:block;width:100%;height:74px;object-fit:cover;border-radius:9px}' +
+          '.rb-sw .dot{display:block;width:100%;height:74px;border-radius:9px}' +
+          '.rb-sw small{display:block;margin-top:4px;font-size:.72rem;text-align:center;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';
+        document.head.appendChild(st);
+      }
+
+      var box = document.createElement('div');
+      box.id = 'rb-colors';
+      box.innerHTML =
+        '<div class="rb-col-h">Selected Color: <b class="rb-col-name"></b></div>' +
+        '<div class="rb-sws">' + list.map(function (c) {
+          return '<button type="button" class="rb-sw" data-name="' + esc(c.name) + '" title="' + esc(c.name) + '">' +
+            (c.image_url ? '<img alt="' + esc(c.name) + '" src="' + esc(c.image_url) + '">'
+                         : '<span class="dot" style="background:' + esc(c.hex || '#ccc') + '"></span>') +
+            '<small>' + esc(c.name) + '</small></button>';
+        }).join('') + '</div>';
+      a.parentNode.insertBefore(box, a);
+
+      var first = list[0];
+      if (COL_SEL[id]) {
+        first = list.filter(function (c) { return c.name === COL_SEL[id]; })[0] || list[0];
+      }
+      box.querySelector('.rb-col-name').textContent = first.name;
+      box.querySelectorAll('.rb-sw').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-name') === first.name);
+        b.addEventListener('click', function () {
+          var c = list.filter(function (x) { return x.name === b.getAttribute('data-name'); })[0];
+          if (c) pick(c, box);
+        });
+      });
+      window.RB_SELECTED_COLOR = first.name;
+      if (COL_SEL[id]) pick(first, box);
+    }
+
+    if (COL_CACHE[id] !== undefined) { render(COL_CACHE[id]); return; }
+    COL_CACHE[id] = [];
+    window.supabaseClient.from('products').select('colors').eq('id', id).maybeSingle()
+      .then(function (r) {
+        var list = (r && r.data && Array.isArray(r.data.colors)) ? r.data.colors.filter(function (c) { return c && c.name; }) : [];
+        COL_CACHE[id] = list;
+        render(list);
+      })
+      .catch(function () {});
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
@@ -1359,6 +1467,7 @@
     hideHomeBanners();
     heroTiles();
     productHighlights();
+    productColors();
     if (!P) return;
 
     loadProducts().then(function (all) {
@@ -1378,6 +1487,7 @@
           decorateCards();
           setupDetails();
           productHighlights();
+          productColors();
         });
       }).observe(document.body, { childList: true, subtree: true });
     }
