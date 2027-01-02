@@ -1676,11 +1676,55 @@
     document.head.appendChild(st);
   }
 
-  /* ---------- Brand story banner (after product details) ---------- */
+  /* ---------- Brand story banner (after product details, changes with category) ---------- */
+  var STORY = {
+    fashion: { eye: 'Quality in every piece', h: 'Chosen with Care',
+      p: 'At RexBazaar, every product is reviewed before it goes live. From trusted sellers to your doorstep, we focus on comfort, good fit and honest prices.',
+      bg: 'linear-gradient(135deg,#3b2a3f,#7a3b63)', img: 'photo-1550951195-2cbd9ca5e0d5' },
+    peanuts: { eye: 'Fresh and crunchy', h: 'Good Taste, Every Bite',
+      p: 'Carefully chosen peanuts, packed fresh and sealed to keep the crunch for your everyday snacking and cooking.',
+      bg: 'linear-gradient(135deg,#4a3218,#a9732b)', remote: '02OCYlQ8cAc' },
+    pickles: { eye: 'Traditional flavour', h: 'Taste You Can Trust',
+      p: 'Pickles from trusted sellers, packed fresh so you get the authentic, tangy taste that goes with every meal.',
+      bg: 'linear-gradient(135deg,#3f4a17,#8a9a2b)', remote: '1UQjDNfp5fw' },
+    chilli: { eye: 'Pure spice', h: 'Bold Colour, Real Heat',
+      p: 'Rich red chilli with strong colour and real heat, packed clean and fresh for your kitchen.',
+      bg: 'linear-gradient(135deg,#4a0f0f,#b3261e)' },
+    rice: { eye: 'Everyday staple', h: 'Good Grain, Good Meals',
+      p: 'Clean, carefully packed rice for your family\'s daily meals.',
+      bg: 'linear-gradient(135deg,#4d4632,#b59f63)', remote: '-LdilhDx3sk' }
+  };
+
+  function storyKey(text) {
+    text = String(text || '').toLowerCase();
+    if (/peanut|groundnut/.test(text)) return 'peanuts';
+    if (/pickle|achar|mango/.test(text)) return 'pickles';
+    if (/chill?i|chilly|masala|spice/.test(text)) return 'chilli';
+    if (/rice|basmati|ponni/.test(text)) return 'rice';
+    return 'fashion';
+  }
+
   function productStory() {
     if (document.body.getAttribute('data-page') !== 'product-details') return;
     var host = document.getElementById('product-detail');
-    if (!host || !host.querySelector('.product-detail-grid') || document.getElementById('rb-story')) return;
+    if (!host || !host.querySelector('.product-detail-grid')) return;
+
+    var qs = new URLSearchParams(location.search);
+    var pid = qs.get('id'), prod = null;
+    if (window.BTProducts) {
+      if (pid && BTProducts.getById) prod = BTProducts.getById(pid);
+      else if (qs.get('slug') && BTProducts.getBySlug) prod = BTProducts.getBySlug(qs.get('slug'));
+    }
+    var catEl = host.querySelector('.product-detail-category');
+    var titleEl = host.querySelector('.product-detail-title');
+    var key = storyKey(
+      (prod ? (prod.category + ' ' + prod.name) : '') + ' ' +
+      (catEl ? catEl.textContent : '') + ' ' + (titleEl ? titleEl.textContent : '')
+    );
+
+    var old = document.getElementById('rb-story');
+    if (old && old.getAttribute('data-key') === key) return;
+    if (old) old.remove();
 
     if (!document.getElementById('rb-story-css')) {
       var st = document.createElement('style');
@@ -1697,20 +1741,28 @@
       document.head.appendChild(st);
     }
 
+    var d = STORY[key];
     var sec = document.createElement('section');
     sec.id = 'rb-story';
-    sec.innerHTML =
-      '<div class="in"><small>Quality in every piece</small>' +
-      '<h2>Chosen with Care</h2>' +
-      '<p>At RexBazaar, every product is reviewed before it goes live. From trusted sellers to your doorstep, we focus on comfort, good fit and honest prices.</p></div>';
+    sec.setAttribute('data-key', key);
+    sec.style.backgroundImage = d.bg;
+    sec.innerHTML = '<div class="in"><small></small><h2></h2><p></p></div>';
+    sec.querySelector('small').textContent = d.eye;
+    sec.querySelector('h2').textContent = d.h;
+    sec.querySelector('p').textContent = d.p;
     host.parentNode.insertBefore(sec, host.nextSibling);
 
-    /* photo: your own story-banner.jpg if present, otherwise a fashion photo */
-    var fallback = 'https://images.unsplash.com/photo-1550951195-2cbd9ca5e0d5?auto=format&fit=crop&w=1800&q=70';
-    var probe = new Image();
-    probe.onload = function () { sec.style.backgroundImage = 'url(story-banner.jpg)'; };
-    probe.onerror = function () { sec.style.backgroundImage = 'url(' + fallback + ')'; };
-    probe.src = 'story-banner.jpg';
+    /* photo order: your own story-<category>.jpg, then a free stock photo, else the colour background */
+    var tries = ['story-' + key + '.jpg'];
+    if (d.img) tries.push('https://images.unsplash.com/' + d.img + '?auto=format&fit=crop&w=1800&q=70');
+    if (d.remote) tries.push('https://unsplash.com/photos/' + d.remote + '/download?force=true&w=1800');
+    (function next(i) {
+      if (i >= tries.length) return;
+      var im = new Image();
+      im.onload = function () { sec.style.backgroundImage = 'url(' + tries[i] + ')'; };
+      im.onerror = function () { next(i + 1); };
+      im.src = tries[i];
+    })(0);
   }
 
   function start() {
