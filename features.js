@@ -1676,6 +1676,43 @@
     document.head.appendChild(st);
   }
 
+  /* ---------- Brand story banner (after product details) ---------- */
+  function productStory() {
+    if (document.body.getAttribute('data-page') !== 'product-details') return;
+    var host = document.getElementById('product-detail');
+    if (!host || !host.querySelector('.product-detail-grid') || document.getElementById('rb-story')) return;
+
+    if (!document.getElementById('rb-story-css')) {
+      var st = document.createElement('style');
+      st.id = 'rb-story-css';
+      st.textContent = [
+        '#rb-story{position:relative;width:100vw;margin:48px 0 0 calc(50% - 50vw);min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#2a2a2a center/cover no-repeat;overflow:hidden}',
+        '#rb-story::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.5))}',
+        '#rb-story .in{position:relative;max-width:760px;padding:40px 22px}',
+        '#rb-story small{display:block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;opacity:.95}',
+        '#rb-story h2{font-family:Trirong,Georgia,serif;font-weight:400;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.1;margin:0 0 20px;color:#fff}',
+        '#rb-story p{font-size:1.1rem;line-height:1.6;margin:0;color:#fff}',
+        '@media(max-width:600px){#rb-story{min-height:340px}#rb-story p{font-size:1rem}}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+
+    var sec = document.createElement('section');
+    sec.id = 'rb-story';
+    sec.innerHTML =
+      '<div class="in"><small>Quality in every piece</small>' +
+      '<h2>Chosen with Care</h2>' +
+      '<p>At RexBazaar, every product is reviewed before it goes live. From trusted sellers to your doorstep, we focus on comfort, good fit and honest prices.</p></div>';
+    host.parentNode.insertBefore(sec, host.nextSibling);
+
+    /* photo: your own story-banner.jpg if present, otherwise a fashion photo */
+    var fallback = 'https://images.unsplash.com/photo-1550951195-2cbd9ca5e0d5?auto=format&fit=crop&w=1800&q=70';
+    var probe = new Image();
+    probe.onload = function () { sec.style.backgroundImage = 'url(story-banner.jpg)'; };
+    probe.onerror = function () { sec.style.backgroundImage = 'url(' + fallback + ')'; };
+    probe.src = 'story-banner.jpg';
+  }
+
   function start() {
     lockPageZoom();
     setupZoomPhotos();
@@ -1697,6 +1734,7 @@
     productLayout();
     productHighlights();
     productColors();
+    productStory();
     if (!P) return;
 
     loadProducts().then(function (all) {
@@ -1719,6 +1757,7 @@
           productHighlights();
           productColors();
           productLayout();
+          productStory();
         });
       }).observe(document.body, { childList: true, subtree: true });
     }
